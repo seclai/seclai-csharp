@@ -74,7 +74,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Seclai.Exceptions.StreamingException",
-      "Summary": "<p sourcefile=\"build/api/Seclai.Exceptions.StreamingException.yml\" sourcestartlinenumber=\"1\">Thrown when an agent run helper gives up before the run finished: an SSE streaming run times out, its stream\nends without a <code>done</code> event or breaks mid-stream, or a polled run's own timeout elapses.</p>\n"
+      "Summary": "<p sourcefile=\"build/api/Seclai.Exceptions.StreamingException.yml\" sourcestartlinenumber=\"1\">Thrown when an agent run helper gives up before the run finished: an SSE streaming run times out, its stream\nends without a <code>done</code> event or breaks mid-stream, the server ends its stream with an <code>error</code> or\n<code>timeout</code> event, or a polled run's own timeout elapses. A streaming wait also throws it when the server\nanswers with plain JSON that cannot be read as a run, or when its request is cancelled before the response\narrives by neither its timeout nor the caller's token, as when the <xref href=\"System.Net.Http.HttpClient\" data-throw-if-not-resolved=\"false\"></xref>'s\nown timeout elapses; then <xref href=\"Seclai.Exceptions.StreamingException.Run\" data-throw-if-not-resolved=\"false\"></xref> is null.</p>\n"
     },
     {
       "type": "ManagedReference",

@@ -126,7 +126,7 @@ its final answer, with its <code>phase</code> and <code>message</code> number. T
 <code>prompt_call</code> step whose <code>run_result</code> enables <code>show_commentary</code>, and never when a governance
 policy redacts that step. Null omits the field (server default false). It applies to
 <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_RunStreamingAgentAsync_System_String_Seclai_Models_AgentRunStreamRequest_System_Threading_CancellationToken_">RunStreamingAgentAsync(string, AgentRunStreamRequest, CancellationToken)</a>. <code>RunStreamingAgentAndWaitAsync</code>
-reads only the <code>init</code>, <code>result</code> and <code>done</code> events and does not send this field, so commentary events never
+reads only the <code>init</code>, <code>result</code>, <code>done</code>, <code>error</code> and <code>timeout</code> events and does not send this field, so commentary events never
 count against its timeout.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
@@ -158,7 +158,7 @@ public bool? IncludeCommentary { get; set; }</code></pre>
 only for a <code>prompt_call</code> step whose <code>run_result</code> enables <code>show_reasoning</code>, and never when a
 governance policy redacts that step. Null omits the field (server default false). It applies to
 <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_RunStreamingAgentAsync_System_String_Seclai_Models_AgentRunStreamRequest_System_Threading_CancellationToken_">RunStreamingAgentAsync(string, AgentRunStreamRequest, CancellationToken)</a>. <code>RunStreamingAgentAndWaitAsync</code>
-reads only the <code>init</code>, <code>result</code> and <code>done</code> events and does not send this field, so reasoning events never
+reads only the <code>init</code>, <code>result</code>, <code>done</code>, <code>error</code> and <code>timeout</code> events and does not send this field, so reasoning events never
 count against its timeout.</p>
 </div>
   <div class="markdown level1 conceptual"></div>

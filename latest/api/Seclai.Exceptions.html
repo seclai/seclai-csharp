@@ -99,7 +99,11 @@ or invalid configuration (e.g. no API key).</p>
 </section>
       <h4><a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a></h4>
       <section><p>Thrown when an agent run helper gives up before the run finished: an SSE streaming run times out, its stream
-ends without a <code>done</code> event or breaks mid-stream, or a polled run's own timeout elapses.</p>
+ends without a <code>done</code> event or breaks mid-stream, the server ends its stream with an <code>error</code> or
+<code>timeout</code> event, or a polled run's own timeout elapses. A streaming wait also throws it when the server
+answers with plain JSON that cannot be read as a run, or when its request is cancelled before the response
+arrives by neither its timeout nor the caller's token, as when the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httpclient">HttpClient</a>'s
+own timeout elapses; then <a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> is null.</p>
 </section>
 
 

@@ -9819,14 +9819,16 @@ even when the token was not cancelled).</p>
     </tbody>
   </table>
   <h5 id="Seclai_SeclaiClient_RunStreamingAgentAndWaitAsync_System_String_Seclai_Models_AgentRunStreamRequest_System_Nullable_System_TimeSpan__System_Threading_CancellationToken__remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>The <code>done</code> snapshot is returned when it arrives. If the stream ends without it, the latest snapshot is
-returned instead (the <code>result</code> one if that event arrived, else <code>init</code>), so the run may not have
+  <div class="markdown level1 remarks"><p>The <code>done</code> snapshot is returned when it arrives. If the server ends the stream with an <code>error</code> or
+<code>timeout</code> event, <a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a> is thrown. If the stream ends without any of these,
+the latest snapshot is returned instead (the <code>result</code> one if that event arrived, else <code>init</code>), so the run may not have
 finished: check <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Status">Status</a> and <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_ResultReportedAt">ResultReportedAt</a>.
 To throw instead, or to return as soon as the run reports its result, use
 <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_RunStreamingAgentAndWaitWithOptionsAsync_System_String_Seclai_Models_AgentRunStreamRequest_Seclai_Models_RunStreamingAgentAndWaitOptions_System_Threading_CancellationToken_">RunStreamingAgentAndWaitWithOptionsAsync(string, AgentRunStreamRequest, RunStreamingAgentAndWaitOptions, CancellationToken)</a>
 with <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ThrowOnIncomplete">ThrowOnIncomplete</a>, which becomes the default in the next
 major version, or <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ReturnOnResult">ReturnOnResult</a>. If the server answers with
-plain JSON instead of an SSE stream, that response is returned.</p>
+plain JSON instead of an SSE stream, that response is returned, and <a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a> is
+thrown if it cannot be read as a run.</p>
 </div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
@@ -9839,8 +9841,12 @@ plain JSON instead of an SSE stream, that response is returned.</p>
     <tbody>
       <tr>
         <td><a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a></td>
-        <td><p><code class="paramref">timeout</code> elapsed, <code class="paramref">cancellationToken</code> was cancelled, or the stream ended
-with no snapshot at all. <a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> holds the latest snapshot, if any.</p>
+        <td><p><code class="paramref">timeout</code> elapsed, <code class="paramref">cancellationToken</code> was cancelled, the stream ended
+with no snapshot at all, or the server ended it with an <code>error</code> event (the message includes the server's
+error text) or a <code>timeout</code> event. It is also thrown, with a message that says so, when the request is
+cancelled by neither <code class="paramref">timeout</code> nor <code class="paramref">cancellationToken</code>, as when the
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httpclient">HttpClient</a>'s own timeout elapses, and when the server answers with plain JSON that cannot be
+read as a run. <a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> holds the latest snapshot, if any.</p>
 </td>
       </tr>
     </tbody>
@@ -9965,12 +9971,15 @@ with no snapshot at all. <a class="xref" href="Seclai.Exceptions.StreamingExcept
   <div class="markdown level1 remarks"><p>A run returned because of <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ReturnOnResult">ReturnOnResult</a> may still be in
 progress: its <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Status">Status</a> is not terminal and it can still fail, so check
 <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_ResultReportedAt">ResultReportedAt</a>, not <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Status">Status</a>. If the server
-answers with plain JSON instead of an SSE stream, that response is returned.</p>
+answers with plain JSON instead of an SSE stream, that response is returned, unless
+<a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ThrowOnIncomplete">ThrowOnIncomplete</a> is set and its run has not ended, and
+<a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a> is thrown if it cannot be read as a run.</p>
 <p>
 With <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ThrowOnIncomplete">ThrowOnIncomplete</a> off (the default), the endings other
 than <code>done</code> behave as <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_RunStreamingAgentAndWaitAsync_System_String_Seclai_Models_AgentRunStreamRequest_System_Nullable_System_TimeSpan__System_Threading_CancellationToken_">RunStreamingAgentAndWaitAsync(string, AgentRunStreamRequest, TimeSpan?, CancellationToken)</a>
 does: a stream that ends returns the latest snapshot, a broken one throws the transport exception, and the
-timeout or cancelling <code class="paramref">cancellationToken</code> throws <a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a>. With it
+timeout, cancelling <code class="paramref">cancellationToken</code>, or an <code>error</code> or <code>timeout</code> event throws
+<a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a>. With it
 on, no unfinished run is returned: see the exceptions.
 </p>
 </div>
@@ -9985,10 +9994,19 @@ on, no unfinished run is returned: see the exceptions.
     <tbody>
       <tr>
         <td><a class="xref" href="Seclai.Exceptions.StreamingException.html">StreamingException</a></td>
-        <td><p>The run did not finish: <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_Timeout">Timeout</a> elapsed, or, with
-<a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ThrowOnIncomplete">ThrowOnIncomplete</a>, the stream ended without a <code>done</code> event
-or broke mid-stream. <a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> holds the latest snapshot: the <code>result</code> one if
-that event arrived (then <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Output">Output</a> is the answer), else the <code>init</code> one.</p>
+        <td><p>The run did not finish: <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_Timeout">Timeout</a> elapsed; the server ended the
+stream with an <code>error</code> event (the message includes the server's error text) or a <code>timeout</code> event,
+with or without <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ThrowOnIncomplete">ThrowOnIncomplete</a>; or, with it, the stream ended
+without a <code>done</code> event or broke mid-stream, or the server answered with plain JSON for a run that had not
+ended (not terminal, and, with <a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ReturnOnResult">ReturnOnResult</a>, not reported).
+<a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> holds the latest snapshot: the <code>result</code> one if that event arrived
+(then <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Output">Output</a> is the answer), else the <code>init</code> one, or the plain JSON
+reply's run; it is null when none was read.
+It is also thrown, with <a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> null and a message that says so, with or without
+<a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_ThrowOnIncomplete">ThrowOnIncomplete</a>, when the request is cancelled by neither
+<a class="xref" href="Seclai.Models.RunStreamingAgentAndWaitOptions.html#Seclai_Models_RunStreamingAgentAndWaitOptions_Timeout">Timeout</a> nor <code class="paramref">cancellationToken</code> before the
+response arrives, as when the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httpclient">HttpClient</a>'s own timeout elapses, and when the server answers with
+plain JSON that cannot be read as a run.</p>
 </td>
       </tr>
       <tr>

@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class StreamingException | Seclai C# SDK ">
     
-    <meta name="description" content="Thrown when an agent run helper gives up before the run finished: an SSE streaming run times out, its stream ends without a done event or breaks mid-stream, or a polled run&#39;s own timeout elapses.">
+    <meta name="description" content="Thrown when an agent run helper gives up before the run finished: an SSE streaming run times out, its stream ends without a done event or breaks mid-stream, the server ends its stream with an error or timeout event, or a polled run&#39;s own timeout elapses. A streaming wait also throws it when the server answers with plain JSON that cannot be read as a run, or when its request is cancelled before the response arrives by neither its timeout nor the caller&#39;s token, as when the &#39;s own timeout elapses; then  is null.">
       <link rel="shortcut icon" href="../favicon.ico">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -82,7 +82,11 @@
 
   <h1 id="Seclai_Exceptions_StreamingException" data-uid="Seclai.Exceptions.StreamingException" class="text-break">Class StreamingException</h1>
   <div class="markdown level0 summary"><p>Thrown when an agent run helper gives up before the run finished: an SSE streaming run times out, its stream
-ends without a <code>done</code> event or breaks mid-stream, or a polled run's own timeout elapses.</p>
+ends without a <code>done</code> event or breaks mid-stream, the server ends its stream with an <code>error</code> or
+<code>timeout</code> event, or a polled run's own timeout elapses. A streaming wait also throws it when the server
+answers with plain JSON that cannot be read as a run, or when its request is cancelled before the response
+arrives by neither its timeout nor the caller's token, as when the <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.http.httpclient">HttpClient</a>'s
+own timeout elapses; then <a class="xref" href="Seclai.Exceptions.StreamingException.html#Seclai_Exceptions_StreamingException_Run">Run</a> is null.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -260,7 +264,8 @@ ends without a <code>done</code> event or breaks mid-stream, or a polled run's o
   <a id="Seclai_Exceptions_StreamingException_Run_" data-uid="Seclai.Exceptions.StreamingException.Run*"></a>
   <h4 id="Seclai_Exceptions_StreamingException_Run" data-uid="Seclai.Exceptions.StreamingException.Run">Run</h4>
   <div class="markdown level1 summary"><p>The latest snapshot of the run, which had not finished, or null if none arrived. For a streaming run it is
-the <code>result</code> snapshot if that event arrived, else the <code>init</code> one; for a polled run, the last poll.
+the <code>result</code> snapshot if that event arrived, else the <code>init</code> one, or the run of a plain JSON reply;
+for a polled run, the last poll.
 When <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_ResultReportedAt">ResultReportedAt</a> is set, <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Output">Output</a> is the
 answer even though <a class="xref" href="Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_Status">Status</a> is not terminal.</p>
 </div>
