@@ -375,6 +375,32 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AcceptedAttachmentsResponse.AgentId
   nameWithType: AcceptedAttachmentsResponse.AgentId
+- uid: Seclai.Models.AcceptedAttachmentsResponse.ChangeId
+  name: ChangeId
+  href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_ChangeId
+  commentId: P:Seclai.Models.AcceptedAttachmentsResponse.ChangeId
+  fullName: Seclai.Models.AcceptedAttachmentsResponse.ChangeId
+  nameWithType: AcceptedAttachmentsResponse.ChangeId
+- uid: Seclai.Models.AcceptedAttachmentsResponse.ChangeId*
+  name: ChangeId
+  href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_ChangeId_
+  commentId: Overload:Seclai.Models.AcceptedAttachmentsResponse.ChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.AcceptedAttachmentsResponse.ChangeId
+  nameWithType: AcceptedAttachmentsResponse.ChangeId
+- uid: Seclai.Models.AcceptedAttachmentsResponse.LiveChangeId
+  name: LiveChangeId
+  href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_LiveChangeId
+  commentId: P:Seclai.Models.AcceptedAttachmentsResponse.LiveChangeId
+  fullName: Seclai.Models.AcceptedAttachmentsResponse.LiveChangeId
+  nameWithType: AcceptedAttachmentsResponse.LiveChangeId
+- uid: Seclai.Models.AcceptedAttachmentsResponse.LiveChangeId*
+  name: LiveChangeId
+  href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_LiveChangeId_
+  commentId: Overload:Seclai.Models.AcceptedAttachmentsResponse.LiveChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.AcceptedAttachmentsResponse.LiveChangeId
+  nameWithType: AcceptedAttachmentsResponse.LiveChangeId
 - uid: Seclai.Models.AcceptedAttachmentsResponse.TriggerId
   name: TriggerId
   href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_TriggerId
@@ -388,6 +414,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AcceptedAttachmentsResponse.TriggerId
   nameWithType: AcceptedAttachmentsResponse.TriggerId
+- uid: Seclai.Models.AcceptedAttachmentsResponse.VersionWarnings
+  name: VersionWarnings
+  href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_VersionWarnings
+  commentId: P:Seclai.Models.AcceptedAttachmentsResponse.VersionWarnings
+  fullName: Seclai.Models.AcceptedAttachmentsResponse.VersionWarnings
+  nameWithType: AcceptedAttachmentsResponse.VersionWarnings
+- uid: Seclai.Models.AcceptedAttachmentsResponse.VersionWarnings*
+  name: VersionWarnings
+  href: api/Seclai.Models.AcceptedAttachmentsResponse.html#Seclai_Models_AcceptedAttachmentsResponse_VersionWarnings_
+  commentId: Overload:Seclai.Models.AcceptedAttachmentsResponse.VersionWarnings
+  isSpec: "True"
+  fullName: Seclai.Models.AcceptedAttachmentsResponse.VersionWarnings
+  nameWithType: AcceptedAttachmentsResponse.VersionWarnings
 - uid: Seclai.Models.AddCommentRequest
   name: AddCommentRequest
   href: api/Seclai.Models.AddCommentRequest.html
@@ -677,6 +716,45 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentDefinitionResponse.Definition
   nameWithType: AgentDefinitionResponse.Definition
+- uid: Seclai.Models.AgentDefinitionResponse.LatestChangeId
+  name: LatestChangeId
+  href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_LatestChangeId
+  commentId: P:Seclai.Models.AgentDefinitionResponse.LatestChangeId
+  fullName: Seclai.Models.AgentDefinitionResponse.LatestChangeId
+  nameWithType: AgentDefinitionResponse.LatestChangeId
+- uid: Seclai.Models.AgentDefinitionResponse.LatestChangeId*
+  name: LatestChangeId
+  href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_LatestChangeId_
+  commentId: Overload:Seclai.Models.AgentDefinitionResponse.LatestChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentDefinitionResponse.LatestChangeId
+  nameWithType: AgentDefinitionResponse.LatestChangeId
+- uid: Seclai.Models.AgentDefinitionResponse.LiveChangeId
+  name: LiveChangeId
+  href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_LiveChangeId
+  commentId: P:Seclai.Models.AgentDefinitionResponse.LiveChangeId
+  fullName: Seclai.Models.AgentDefinitionResponse.LiveChangeId
+  nameWithType: AgentDefinitionResponse.LiveChangeId
+- uid: Seclai.Models.AgentDefinitionResponse.LiveChangeId*
+  name: LiveChangeId
+  href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_LiveChangeId_
+  commentId: Overload:Seclai.Models.AgentDefinitionResponse.LiveChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentDefinitionResponse.LiveChangeId
+  nameWithType: AgentDefinitionResponse.LiveChangeId
+- uid: Seclai.Models.AgentDefinitionResponse.RunSettings
+  name: RunSettings
+  href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_RunSettings
+  commentId: P:Seclai.Models.AgentDefinitionResponse.RunSettings
+  fullName: Seclai.Models.AgentDefinitionResponse.RunSettings
+  nameWithType: AgentDefinitionResponse.RunSettings
+- uid: Seclai.Models.AgentDefinitionResponse.RunSettings*
+  name: RunSettings
+  href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_RunSettings_
+  commentId: Overload:Seclai.Models.AgentDefinitionResponse.RunSettings
+  isSpec: "True"
+  fullName: Seclai.Models.AgentDefinitionResponse.RunSettings
+  nameWithType: AgentDefinitionResponse.RunSettings
 - uid: Seclai.Models.AgentDefinitionResponse.SchemaVersion
   name: SchemaVersion
   href: api/Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_SchemaVersion
@@ -942,6 +1020,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentEvaluationResultListOptions.TimeTo
   nameWithType: AgentEvaluationResultListOptions.TimeTo
+- uid: Seclai.Models.AgentEvaluationResultListOptions.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentEvaluationResultListOptions.html#Seclai_Models_AgentEvaluationResultListOptions_VersionId
+  commentId: P:Seclai.Models.AgentEvaluationResultListOptions.VersionId
+  fullName: Seclai.Models.AgentEvaluationResultListOptions.VersionId
+  nameWithType: AgentEvaluationResultListOptions.VersionId
+- uid: Seclai.Models.AgentEvaluationResultListOptions.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentEvaluationResultListOptions.html#Seclai_Models_AgentEvaluationResultListOptions_VersionId_
+  commentId: Overload:Seclai.Models.AgentEvaluationResultListOptions.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentEvaluationResultListOptions.VersionId
+  nameWithType: AgentEvaluationResultListOptions.VersionId
 - uid: Seclai.Models.AgentExampleListResponse
   name: AgentExampleListResponse
   href: api/Seclai.Models.AgentExampleListResponse.html
@@ -1555,6 +1646,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentRunListOptions.Status
   nameWithType: AgentRunListOptions.Status
+- uid: Seclai.Models.AgentRunListOptions.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentRunListOptions.html#Seclai_Models_AgentRunListOptions_VersionId
+  commentId: P:Seclai.Models.AgentRunListOptions.VersionId
+  fullName: Seclai.Models.AgentRunListOptions.VersionId
+  nameWithType: AgentRunListOptions.VersionId
+- uid: Seclai.Models.AgentRunListOptions.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentRunListOptions.html#Seclai_Models_AgentRunListOptions_VersionId_
+  commentId: Overload:Seclai.Models.AgentRunListOptions.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunListOptions.VersionId
+  nameWithType: AgentRunListOptions.VersionId
 - uid: Seclai.Models.AgentRunListResponse
   name: AgentRunListResponse
   href: api/Seclai.Models.AgentRunListResponse.html
@@ -1671,6 +1775,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentRunRequest.ReplayOfRunId
   nameWithType: AgentRunRequest.ReplayOfRunId
+- uid: Seclai.Models.AgentRunRequest.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentRunRequest.html#Seclai_Models_AgentRunRequest_VersionId
+  commentId: P:Seclai.Models.AgentRunRequest.VersionId
+  fullName: Seclai.Models.AgentRunRequest.VersionId
+  nameWithType: AgentRunRequest.VersionId
+- uid: Seclai.Models.AgentRunRequest.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentRunRequest.html#Seclai_Models_AgentRunRequest_VersionId_
+  commentId: Overload:Seclai.Models.AgentRunRequest.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunRequest.VersionId
+  nameWithType: AgentRunRequest.VersionId
 - uid: Seclai.Models.AgentRunResponse
   name: AgentRunResponse
   href: api/Seclai.Models.AgentRunResponse.html
@@ -1937,6 +2054,58 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentRunResponse.TracePurgedAt
   nameWithType: AgentRunResponse.TracePurgedAt
+- uid: Seclai.Models.AgentRunResponse.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionId
+  commentId: P:Seclai.Models.AgentRunResponse.VersionId
+  fullName: Seclai.Models.AgentRunResponse.VersionId
+  nameWithType: AgentRunResponse.VersionId
+- uid: Seclai.Models.AgentRunResponse.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionId_
+  commentId: Overload:Seclai.Models.AgentRunResponse.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunResponse.VersionId
+  nameWithType: AgentRunResponse.VersionId
+- uid: Seclai.Models.AgentRunResponse.VersionNamed
+  name: VersionNamed
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionNamed
+  commentId: P:Seclai.Models.AgentRunResponse.VersionNamed
+  fullName: Seclai.Models.AgentRunResponse.VersionNamed
+  nameWithType: AgentRunResponse.VersionNamed
+- uid: Seclai.Models.AgentRunResponse.VersionNamed*
+  name: VersionNamed
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionNamed_
+  commentId: Overload:Seclai.Models.AgentRunResponse.VersionNamed
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunResponse.VersionNamed
+  nameWithType: AgentRunResponse.VersionNamed
+- uid: Seclai.Models.AgentRunResponse.VersionTag
+  name: VersionTag
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionTag
+  commentId: P:Seclai.Models.AgentRunResponse.VersionTag
+  fullName: Seclai.Models.AgentRunResponse.VersionTag
+  nameWithType: AgentRunResponse.VersionTag
+- uid: Seclai.Models.AgentRunResponse.VersionTag*
+  name: VersionTag
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionTag_
+  commentId: Overload:Seclai.Models.AgentRunResponse.VersionTag
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunResponse.VersionTag
+  nameWithType: AgentRunResponse.VersionTag
+- uid: Seclai.Models.AgentRunResponse.VersionWasLive
+  name: VersionWasLive
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionWasLive
+  commentId: P:Seclai.Models.AgentRunResponse.VersionWasLive
+  fullName: Seclai.Models.AgentRunResponse.VersionWasLive
+  nameWithType: AgentRunResponse.VersionWasLive
+- uid: Seclai.Models.AgentRunResponse.VersionWasLive*
+  name: VersionWasLive
+  href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_VersionWasLive_
+  commentId: Overload:Seclai.Models.AgentRunResponse.VersionWasLive
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunResponse.VersionWasLive
+  nameWithType: AgentRunResponse.VersionWasLive
 - uid: Seclai.Models.AgentRunResponse.WaitMs
   name: WaitMs
   href: api/Seclai.Models.AgentRunResponse.html#Seclai_Models_AgentRunResponse_WaitMs
@@ -2235,6 +2404,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentRunStreamRequest.ReplayOfRunId
   nameWithType: AgentRunStreamRequest.ReplayOfRunId
+- uid: Seclai.Models.AgentRunStreamRequest.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentRunStreamRequest.html#Seclai_Models_AgentRunStreamRequest_VersionId
+  commentId: P:Seclai.Models.AgentRunStreamRequest.VersionId
+  fullName: Seclai.Models.AgentRunStreamRequest.VersionId
+  nameWithType: AgentRunStreamRequest.VersionId
+- uid: Seclai.Models.AgentRunStreamRequest.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentRunStreamRequest.html#Seclai_Models_AgentRunStreamRequest_VersionId_
+  commentId: Overload:Seclai.Models.AgentRunStreamRequest.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentRunStreamRequest.VersionId
+  nameWithType: AgentRunStreamRequest.VersionId
 - uid: Seclai.Models.AgentRunToolCallResponse
   name: AgentRunToolCallResponse
   href: api/Seclai.Models.AgentRunToolCallResponse.html
@@ -2403,6 +2585,19 @@ references:
   commentId: T:Seclai.Models.AgentSummaryResponse
   fullName: Seclai.Models.AgentSummaryResponse
   nameWithType: AgentSummaryResponse
+- uid: Seclai.Models.AgentSummaryResponse.ChangeId
+  name: ChangeId
+  href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_ChangeId
+  commentId: P:Seclai.Models.AgentSummaryResponse.ChangeId
+  fullName: Seclai.Models.AgentSummaryResponse.ChangeId
+  nameWithType: AgentSummaryResponse.ChangeId
+- uid: Seclai.Models.AgentSummaryResponse.ChangeId*
+  name: ChangeId
+  href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_ChangeId_
+  commentId: Overload:Seclai.Models.AgentSummaryResponse.ChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentSummaryResponse.ChangeId
+  nameWithType: AgentSummaryResponse.ChangeId
 - uid: Seclai.Models.AgentSummaryResponse.CreatedAt
   name: CreatedAt
   href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_CreatedAt
@@ -2546,6 +2741,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentSummaryResponse.IsPublic
   nameWithType: AgentSummaryResponse.IsPublic
+- uid: Seclai.Models.AgentSummaryResponse.LiveChangeId
+  name: LiveChangeId
+  href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_LiveChangeId
+  commentId: P:Seclai.Models.AgentSummaryResponse.LiveChangeId
+  fullName: Seclai.Models.AgentSummaryResponse.LiveChangeId
+  nameWithType: AgentSummaryResponse.LiveChangeId
+- uid: Seclai.Models.AgentSummaryResponse.LiveChangeId*
+  name: LiveChangeId
+  href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_LiveChangeId_
+  commentId: Overload:Seclai.Models.AgentSummaryResponse.LiveChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentSummaryResponse.LiveChangeId
+  nameWithType: AgentSummaryResponse.LiveChangeId
 - uid: Seclai.Models.AgentSummaryResponse.MaxCreditsPerPeriod
   name: MaxCreditsPerPeriod
   href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_MaxCreditsPerPeriod
@@ -2767,6 +2975,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentSummaryResponse.UpdatedAt
   nameWithType: AgentSummaryResponse.UpdatedAt
+- uid: Seclai.Models.AgentSummaryResponse.VersionWarnings
+  name: VersionWarnings
+  href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_VersionWarnings
+  commentId: P:Seclai.Models.AgentSummaryResponse.VersionWarnings
+  fullName: Seclai.Models.AgentSummaryResponse.VersionWarnings
+  nameWithType: AgentSummaryResponse.VersionWarnings
+- uid: Seclai.Models.AgentSummaryResponse.VersionWarnings*
+  name: VersionWarnings
+  href: api/Seclai.Models.AgentSummaryResponse.html#Seclai_Models_AgentSummaryResponse_VersionWarnings_
+  commentId: Overload:Seclai.Models.AgentSummaryResponse.VersionWarnings
+  isSpec: "True"
+  fullName: Seclai.Models.AgentSummaryResponse.VersionWarnings
+  nameWithType: AgentSummaryResponse.VersionWarnings
 - uid: Seclai.Models.AgentTraceSearchRequest
   name: AgentTraceSearchRequest
   href: api/Seclai.Models.AgentTraceSearchRequest.html
@@ -2838,6 +3059,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentTraceSearchRequest.TopN
   nameWithType: AgentTraceSearchRequest.TopN
+- uid: Seclai.Models.AgentTraceSearchRequest.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentTraceSearchRequest.html#Seclai_Models_AgentTraceSearchRequest_VersionId
+  commentId: P:Seclai.Models.AgentTraceSearchRequest.VersionId
+  fullName: Seclai.Models.AgentTraceSearchRequest.VersionId
+  nameWithType: AgentTraceSearchRequest.VersionId
+- uid: Seclai.Models.AgentTraceSearchRequest.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentTraceSearchRequest.html#Seclai_Models_AgentTraceSearchRequest_VersionId_
+  commentId: Overload:Seclai.Models.AgentTraceSearchRequest.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentTraceSearchRequest.VersionId
+  nameWithType: AgentTraceSearchRequest.VersionId
 - uid: Seclai.Models.AgentTraceSearchResponse
   name: AgentTraceSearchResponse
   href: api/Seclai.Models.AgentTraceSearchResponse.html
@@ -2941,6 +3175,542 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AgentUsingCloudDriveResponse.ViaStep
   nameWithType: AgentUsingCloudDriveResponse.ViaStep
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse
+  name: AgentVersionLedgerEntryResponse
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html
+  commentId: T:Seclai.Models.AgentVersionLedgerEntryResponse
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse
+  nameWithType: AgentVersionLedgerEntryResponse
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.ApiKeyId
+  name: ApiKeyId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_ApiKeyId
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.ApiKeyId
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.ApiKeyId
+  nameWithType: AgentVersionLedgerEntryResponse.ApiKeyId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.ApiKeyId*
+  name: ApiKeyId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_ApiKeyId_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.ApiKeyId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.ApiKeyId
+  nameWithType: AgentVersionLedgerEntryResponse.ApiKeyId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.FromVersionId
+  name: FromVersionId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_FromVersionId
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.FromVersionId
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.FromVersionId
+  nameWithType: AgentVersionLedgerEntryResponse.FromVersionId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.FromVersionId*
+  name: FromVersionId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_FromVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.FromVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.FromVersionId
+  nameWithType: AgentVersionLedgerEntryResponse.FromVersionId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Id
+  name: Id
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Id
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.Id
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Id
+  nameWithType: AgentVersionLedgerEntryResponse.Id
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Id*
+  name: Id
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Id_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.Id
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Id
+  nameWithType: AgentVersionLedgerEntryResponse.Id
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.MovedAt
+  name: MovedAt
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_MovedAt
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.MovedAt
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.MovedAt
+  nameWithType: AgentVersionLedgerEntryResponse.MovedAt
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.MovedAt*
+  name: MovedAt
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_MovedAt_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.MovedAt
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.MovedAt
+  nameWithType: AgentVersionLedgerEntryResponse.MovedAt
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Source
+  name: Source
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Source
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.Source
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Source
+  nameWithType: AgentVersionLedgerEntryResponse.Source
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Source*
+  name: Source
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Source_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.Source
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Source
+  nameWithType: AgentVersionLedgerEntryResponse.Source
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Tag
+  name: Tag
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Tag
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.Tag
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Tag
+  nameWithType: AgentVersionLedgerEntryResponse.Tag
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Tag*
+  name: Tag
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Tag_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.Tag
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Tag
+  nameWithType: AgentVersionLedgerEntryResponse.Tag
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.ToVersionId
+  name: ToVersionId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_ToVersionId
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.ToVersionId
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.ToVersionId
+  nameWithType: AgentVersionLedgerEntryResponse.ToVersionId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.ToVersionId*
+  name: ToVersionId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_ToVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.ToVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.ToVersionId
+  nameWithType: AgentVersionLedgerEntryResponse.ToVersionId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.UserId
+  name: UserId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_UserId
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.UserId
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.UserId
+  nameWithType: AgentVersionLedgerEntryResponse.UserId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.UserId*
+  name: UserId
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_UserId_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.UserId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.UserId
+  nameWithType: AgentVersionLedgerEntryResponse.UserId
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.UserName
+  name: UserName
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_UserName
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.UserName
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.UserName
+  nameWithType: AgentVersionLedgerEntryResponse.UserName
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.UserName*
+  name: UserName
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_UserName_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.UserName
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.UserName
+  nameWithType: AgentVersionLedgerEntryResponse.UserName
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Warnings
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Warnings
+  commentId: P:Seclai.Models.AgentVersionLedgerEntryResponse.Warnings
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Warnings
+  nameWithType: AgentVersionLedgerEntryResponse.Warnings
+- uid: Seclai.Models.AgentVersionLedgerEntryResponse.Warnings*
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionLedgerEntryResponse.html#Seclai_Models_AgentVersionLedgerEntryResponse_Warnings_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerEntryResponse.Warnings
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerEntryResponse.Warnings
+  nameWithType: AgentVersionLedgerEntryResponse.Warnings
+- uid: Seclai.Models.AgentVersionLedgerResponse
+  name: AgentVersionLedgerResponse
+  href: api/Seclai.Models.AgentVersionLedgerResponse.html
+  commentId: T:Seclai.Models.AgentVersionLedgerResponse
+  fullName: Seclai.Models.AgentVersionLedgerResponse
+  nameWithType: AgentVersionLedgerResponse
+- uid: Seclai.Models.AgentVersionLedgerResponse.Data
+  name: Data
+  href: api/Seclai.Models.AgentVersionLedgerResponse.html#Seclai_Models_AgentVersionLedgerResponse_Data
+  commentId: P:Seclai.Models.AgentVersionLedgerResponse.Data
+  fullName: Seclai.Models.AgentVersionLedgerResponse.Data
+  nameWithType: AgentVersionLedgerResponse.Data
+- uid: Seclai.Models.AgentVersionLedgerResponse.Data*
+  name: Data
+  href: api/Seclai.Models.AgentVersionLedgerResponse.html#Seclai_Models_AgentVersionLedgerResponse_Data_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerResponse.Data
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerResponse.Data
+  nameWithType: AgentVersionLedgerResponse.Data
+- uid: Seclai.Models.AgentVersionLedgerResponse.Pagination
+  name: Pagination
+  href: api/Seclai.Models.AgentVersionLedgerResponse.html#Seclai_Models_AgentVersionLedgerResponse_Pagination
+  commentId: P:Seclai.Models.AgentVersionLedgerResponse.Pagination
+  fullName: Seclai.Models.AgentVersionLedgerResponse.Pagination
+  nameWithType: AgentVersionLedgerResponse.Pagination
+- uid: Seclai.Models.AgentVersionLedgerResponse.Pagination*
+  name: Pagination
+  href: api/Seclai.Models.AgentVersionLedgerResponse.html#Seclai_Models_AgentVersionLedgerResponse_Pagination_
+  commentId: Overload:Seclai.Models.AgentVersionLedgerResponse.Pagination
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionLedgerResponse.Pagination
+  nameWithType: AgentVersionLedgerResponse.Pagination
+- uid: Seclai.Models.AgentVersionListResponse
+  name: AgentVersionListResponse
+  href: api/Seclai.Models.AgentVersionListResponse.html
+  commentId: T:Seclai.Models.AgentVersionListResponse
+  fullName: Seclai.Models.AgentVersionListResponse
+  nameWithType: AgentVersionListResponse
+- uid: Seclai.Models.AgentVersionListResponse.Data
+  name: Data
+  href: api/Seclai.Models.AgentVersionListResponse.html#Seclai_Models_AgentVersionListResponse_Data
+  commentId: P:Seclai.Models.AgentVersionListResponse.Data
+  fullName: Seclai.Models.AgentVersionListResponse.Data
+  nameWithType: AgentVersionListResponse.Data
+- uid: Seclai.Models.AgentVersionListResponse.Data*
+  name: Data
+  href: api/Seclai.Models.AgentVersionListResponse.html#Seclai_Models_AgentVersionListResponse_Data_
+  commentId: Overload:Seclai.Models.AgentVersionListResponse.Data
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionListResponse.Data
+  nameWithType: AgentVersionListResponse.Data
+- uid: Seclai.Models.AgentVersionListResponse.LivePromotion
+  name: LivePromotion
+  href: api/Seclai.Models.AgentVersionListResponse.html#Seclai_Models_AgentVersionListResponse_LivePromotion
+  commentId: P:Seclai.Models.AgentVersionListResponse.LivePromotion
+  fullName: Seclai.Models.AgentVersionListResponse.LivePromotion
+  nameWithType: AgentVersionListResponse.LivePromotion
+- uid: Seclai.Models.AgentVersionListResponse.LivePromotion*
+  name: LivePromotion
+  href: api/Seclai.Models.AgentVersionListResponse.html#Seclai_Models_AgentVersionListResponse_LivePromotion_
+  commentId: Overload:Seclai.Models.AgentVersionListResponse.LivePromotion
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionListResponse.LivePromotion
+  nameWithType: AgentVersionListResponse.LivePromotion
+- uid: Seclai.Models.AgentVersionListResponse.Pagination
+  name: Pagination
+  href: api/Seclai.Models.AgentVersionListResponse.html#Seclai_Models_AgentVersionListResponse_Pagination
+  commentId: P:Seclai.Models.AgentVersionListResponse.Pagination
+  fullName: Seclai.Models.AgentVersionListResponse.Pagination
+  nameWithType: AgentVersionListResponse.Pagination
+- uid: Seclai.Models.AgentVersionListResponse.Pagination*
+  name: Pagination
+  href: api/Seclai.Models.AgentVersionListResponse.html#Seclai_Models_AgentVersionListResponse_Pagination_
+  commentId: Overload:Seclai.Models.AgentVersionListResponse.Pagination
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionListResponse.Pagination
+  nameWithType: AgentVersionListResponse.Pagination
+- uid: Seclai.Models.AgentVersionPromoteResponse
+  name: AgentVersionPromoteResponse
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html
+  commentId: T:Seclai.Models.AgentVersionPromoteResponse
+  fullName: Seclai.Models.AgentVersionPromoteResponse
+  nameWithType: AgentVersionPromoteResponse
+- uid: Seclai.Models.AgentVersionPromoteResponse.LatestVersionId
+  name: LatestVersionId
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_LatestVersionId
+  commentId: P:Seclai.Models.AgentVersionPromoteResponse.LatestVersionId
+  fullName: Seclai.Models.AgentVersionPromoteResponse.LatestVersionId
+  nameWithType: AgentVersionPromoteResponse.LatestVersionId
+- uid: Seclai.Models.AgentVersionPromoteResponse.LatestVersionId*
+  name: LatestVersionId
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_LatestVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionPromoteResponse.LatestVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromoteResponse.LatestVersionId
+  nameWithType: AgentVersionPromoteResponse.LatestVersionId
+- uid: Seclai.Models.AgentVersionPromoteResponse.LiveVersionId
+  name: LiveVersionId
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_LiveVersionId
+  commentId: P:Seclai.Models.AgentVersionPromoteResponse.LiveVersionId
+  fullName: Seclai.Models.AgentVersionPromoteResponse.LiveVersionId
+  nameWithType: AgentVersionPromoteResponse.LiveVersionId
+- uid: Seclai.Models.AgentVersionPromoteResponse.LiveVersionId*
+  name: LiveVersionId
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_LiveVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionPromoteResponse.LiveVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromoteResponse.LiveVersionId
+  nameWithType: AgentVersionPromoteResponse.LiveVersionId
+- uid: Seclai.Models.AgentVersionPromoteResponse.Warnings
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_Warnings
+  commentId: P:Seclai.Models.AgentVersionPromoteResponse.Warnings
+  fullName: Seclai.Models.AgentVersionPromoteResponse.Warnings
+  nameWithType: AgentVersionPromoteResponse.Warnings
+- uid: Seclai.Models.AgentVersionPromoteResponse.Warnings*
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_Warnings_
+  commentId: Overload:Seclai.Models.AgentVersionPromoteResponse.Warnings
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromoteResponse.Warnings
+  nameWithType: AgentVersionPromoteResponse.Warnings
+- uid: Seclai.Models.AgentVersionPromotionResponse
+  name: AgentVersionPromotionResponse
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html
+  commentId: T:Seclai.Models.AgentVersionPromotionResponse
+  fullName: Seclai.Models.AgentVersionPromotionResponse
+  nameWithType: AgentVersionPromotionResponse
+- uid: Seclai.Models.AgentVersionPromotionResponse.ApiKeyId
+  name: ApiKeyId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_ApiKeyId
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.ApiKeyId
+  fullName: Seclai.Models.AgentVersionPromotionResponse.ApiKeyId
+  nameWithType: AgentVersionPromotionResponse.ApiKeyId
+- uid: Seclai.Models.AgentVersionPromotionResponse.ApiKeyId*
+  name: ApiKeyId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_ApiKeyId_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.ApiKeyId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.ApiKeyId
+  nameWithType: AgentVersionPromotionResponse.ApiKeyId
+- uid: Seclai.Models.AgentVersionPromotionResponse.FromVersionId
+  name: FromVersionId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_FromVersionId
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.FromVersionId
+  fullName: Seclai.Models.AgentVersionPromotionResponse.FromVersionId
+  nameWithType: AgentVersionPromotionResponse.FromVersionId
+- uid: Seclai.Models.AgentVersionPromotionResponse.FromVersionId*
+  name: FromVersionId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_FromVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.FromVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.FromVersionId
+  nameWithType: AgentVersionPromotionResponse.FromVersionId
+- uid: Seclai.Models.AgentVersionPromotionResponse.PromotedAt
+  name: PromotedAt
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_PromotedAt
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.PromotedAt
+  fullName: Seclai.Models.AgentVersionPromotionResponse.PromotedAt
+  nameWithType: AgentVersionPromotionResponse.PromotedAt
+- uid: Seclai.Models.AgentVersionPromotionResponse.PromotedAt*
+  name: PromotedAt
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_PromotedAt_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.PromotedAt
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.PromotedAt
+  nameWithType: AgentVersionPromotionResponse.PromotedAt
+- uid: Seclai.Models.AgentVersionPromotionResponse.Source
+  name: Source
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_Source
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.Source
+  fullName: Seclai.Models.AgentVersionPromotionResponse.Source
+  nameWithType: AgentVersionPromotionResponse.Source
+- uid: Seclai.Models.AgentVersionPromotionResponse.Source*
+  name: Source
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_Source_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.Source
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.Source
+  nameWithType: AgentVersionPromotionResponse.Source
+- uid: Seclai.Models.AgentVersionPromotionResponse.ToVersionId
+  name: ToVersionId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_ToVersionId
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.ToVersionId
+  fullName: Seclai.Models.AgentVersionPromotionResponse.ToVersionId
+  nameWithType: AgentVersionPromotionResponse.ToVersionId
+- uid: Seclai.Models.AgentVersionPromotionResponse.ToVersionId*
+  name: ToVersionId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_ToVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.ToVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.ToVersionId
+  nameWithType: AgentVersionPromotionResponse.ToVersionId
+- uid: Seclai.Models.AgentVersionPromotionResponse.UserId
+  name: UserId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_UserId
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.UserId
+  fullName: Seclai.Models.AgentVersionPromotionResponse.UserId
+  nameWithType: AgentVersionPromotionResponse.UserId
+- uid: Seclai.Models.AgentVersionPromotionResponse.UserId*
+  name: UserId
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_UserId_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.UserId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.UserId
+  nameWithType: AgentVersionPromotionResponse.UserId
+- uid: Seclai.Models.AgentVersionPromotionResponse.Warnings
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_Warnings
+  commentId: P:Seclai.Models.AgentVersionPromotionResponse.Warnings
+  fullName: Seclai.Models.AgentVersionPromotionResponse.Warnings
+  nameWithType: AgentVersionPromotionResponse.Warnings
+- uid: Seclai.Models.AgentVersionPromotionResponse.Warnings*
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionPromotionResponse.html#Seclai_Models_AgentVersionPromotionResponse_Warnings_
+  commentId: Overload:Seclai.Models.AgentVersionPromotionResponse.Warnings
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionPromotionResponse.Warnings
+  nameWithType: AgentVersionPromotionResponse.Warnings
+- uid: Seclai.Models.AgentVersionResponse
+  name: AgentVersionResponse
+  href: api/Seclai.Models.AgentVersionResponse.html
+  commentId: T:Seclai.Models.AgentVersionResponse
+  fullName: Seclai.Models.AgentVersionResponse
+  nameWithType: AgentVersionResponse
+- uid: Seclai.Models.AgentVersionResponse.Id
+  name: Id
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_Id
+  commentId: P:Seclai.Models.AgentVersionResponse.Id
+  fullName: Seclai.Models.AgentVersionResponse.Id
+  nameWithType: AgentVersionResponse.Id
+- uid: Seclai.Models.AgentVersionResponse.Id*
+  name: Id
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_Id_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.Id
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.Id
+  nameWithType: AgentVersionResponse.Id
+- uid: Seclai.Models.AgentVersionResponse.IsLatest
+  name: IsLatest
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_IsLatest
+  commentId: P:Seclai.Models.AgentVersionResponse.IsLatest
+  fullName: Seclai.Models.AgentVersionResponse.IsLatest
+  nameWithType: AgentVersionResponse.IsLatest
+- uid: Seclai.Models.AgentVersionResponse.IsLatest*
+  name: IsLatest
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_IsLatest_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.IsLatest
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.IsLatest
+  nameWithType: AgentVersionResponse.IsLatest
+- uid: Seclai.Models.AgentVersionResponse.IsLive
+  name: IsLive
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_IsLive
+  commentId: P:Seclai.Models.AgentVersionResponse.IsLive
+  fullName: Seclai.Models.AgentVersionResponse.IsLive
+  nameWithType: AgentVersionResponse.IsLive
+- uid: Seclai.Models.AgentVersionResponse.IsLive*
+  name: IsLive
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_IsLive_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.IsLive
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.IsLive
+  nameWithType: AgentVersionResponse.IsLive
+- uid: Seclai.Models.AgentVersionResponse.ParentId
+  name: ParentId
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_ParentId
+  commentId: P:Seclai.Models.AgentVersionResponse.ParentId
+  fullName: Seclai.Models.AgentVersionResponse.ParentId
+  nameWithType: AgentVersionResponse.ParentId
+- uid: Seclai.Models.AgentVersionResponse.ParentId*
+  name: ParentId
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_ParentId_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.ParentId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.ParentId
+  nameWithType: AgentVersionResponse.ParentId
+- uid: Seclai.Models.AgentVersionResponse.SavedAt
+  name: SavedAt
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedAt
+  commentId: P:Seclai.Models.AgentVersionResponse.SavedAt
+  fullName: Seclai.Models.AgentVersionResponse.SavedAt
+  nameWithType: AgentVersionResponse.SavedAt
+- uid: Seclai.Models.AgentVersionResponse.SavedAt*
+  name: SavedAt
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedAt_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.SavedAt
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.SavedAt
+  nameWithType: AgentVersionResponse.SavedAt
+- uid: Seclai.Models.AgentVersionResponse.SavedByName
+  name: SavedByName
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedByName
+  commentId: P:Seclai.Models.AgentVersionResponse.SavedByName
+  fullName: Seclai.Models.AgentVersionResponse.SavedByName
+  nameWithType: AgentVersionResponse.SavedByName
+- uid: Seclai.Models.AgentVersionResponse.SavedByName*
+  name: SavedByName
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedByName_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.SavedByName
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.SavedByName
+  nameWithType: AgentVersionResponse.SavedByName
+- uid: Seclai.Models.AgentVersionResponse.SavedBySystem
+  name: SavedBySystem
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedBySystem
+  commentId: P:Seclai.Models.AgentVersionResponse.SavedBySystem
+  fullName: Seclai.Models.AgentVersionResponse.SavedBySystem
+  nameWithType: AgentVersionResponse.SavedBySystem
+- uid: Seclai.Models.AgentVersionResponse.SavedBySystem*
+  name: SavedBySystem
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedBySystem_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.SavedBySystem
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.SavedBySystem
+  nameWithType: AgentVersionResponse.SavedBySystem
+- uid: Seclai.Models.AgentVersionResponse.SavedByUserId
+  name: SavedByUserId
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedByUserId
+  commentId: P:Seclai.Models.AgentVersionResponse.SavedByUserId
+  fullName: Seclai.Models.AgentVersionResponse.SavedByUserId
+  nameWithType: AgentVersionResponse.SavedByUserId
+- uid: Seclai.Models.AgentVersionResponse.SavedByUserId*
+  name: SavedByUserId
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_SavedByUserId_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.SavedByUserId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.SavedByUserId
+  nameWithType: AgentVersionResponse.SavedByUserId
+- uid: Seclai.Models.AgentVersionResponse.Tags
+  name: Tags
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_Tags
+  commentId: P:Seclai.Models.AgentVersionResponse.Tags
+  fullName: Seclai.Models.AgentVersionResponse.Tags
+  nameWithType: AgentVersionResponse.Tags
+- uid: Seclai.Models.AgentVersionResponse.Tags*
+  name: Tags
+  href: api/Seclai.Models.AgentVersionResponse.html#Seclai_Models_AgentVersionResponse_Tags_
+  commentId: Overload:Seclai.Models.AgentVersionResponse.Tags
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionResponse.Tags
+  nameWithType: AgentVersionResponse.Tags
+- uid: Seclai.Models.AgentVersionTagResponse
+  name: AgentVersionTagResponse
+  href: api/Seclai.Models.AgentVersionTagResponse.html
+  commentId: T:Seclai.Models.AgentVersionTagResponse
+  fullName: Seclai.Models.AgentVersionTagResponse
+  nameWithType: AgentVersionTagResponse
+- uid: Seclai.Models.AgentVersionTagResponse.PreviousVersionId
+  name: PreviousVersionId
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_PreviousVersionId
+  commentId: P:Seclai.Models.AgentVersionTagResponse.PreviousVersionId
+  fullName: Seclai.Models.AgentVersionTagResponse.PreviousVersionId
+  nameWithType: AgentVersionTagResponse.PreviousVersionId
+- uid: Seclai.Models.AgentVersionTagResponse.PreviousVersionId*
+  name: PreviousVersionId
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_PreviousVersionId_
+  commentId: Overload:Seclai.Models.AgentVersionTagResponse.PreviousVersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionTagResponse.PreviousVersionId
+  nameWithType: AgentVersionTagResponse.PreviousVersionId
+- uid: Seclai.Models.AgentVersionTagResponse.Tag
+  name: Tag
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_Tag
+  commentId: P:Seclai.Models.AgentVersionTagResponse.Tag
+  fullName: Seclai.Models.AgentVersionTagResponse.Tag
+  nameWithType: AgentVersionTagResponse.Tag
+- uid: Seclai.Models.AgentVersionTagResponse.Tag*
+  name: Tag
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_Tag_
+  commentId: Overload:Seclai.Models.AgentVersionTagResponse.Tag
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionTagResponse.Tag
+  nameWithType: AgentVersionTagResponse.Tag
+- uid: Seclai.Models.AgentVersionTagResponse.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_VersionId
+  commentId: P:Seclai.Models.AgentVersionTagResponse.VersionId
+  fullName: Seclai.Models.AgentVersionTagResponse.VersionId
+  nameWithType: AgentVersionTagResponse.VersionId
+- uid: Seclai.Models.AgentVersionTagResponse.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_VersionId_
+  commentId: Overload:Seclai.Models.AgentVersionTagResponse.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionTagResponse.VersionId
+  nameWithType: AgentVersionTagResponse.VersionId
+- uid: Seclai.Models.AgentVersionTagResponse.Warnings
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_Warnings
+  commentId: P:Seclai.Models.AgentVersionTagResponse.Warnings
+  fullName: Seclai.Models.AgentVersionTagResponse.Warnings
+  nameWithType: AgentVersionTagResponse.Warnings
+- uid: Seclai.Models.AgentVersionTagResponse.Warnings*
+  name: Warnings
+  href: api/Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_Warnings_
+  commentId: Overload:Seclai.Models.AgentVersionTagResponse.Warnings
+  isSpec: "True"
+  fullName: Seclai.Models.AgentVersionTagResponse.Warnings
+  nameWithType: AgentVersionTagResponse.Warnings
 - uid: Seclai.Models.AiAssistantAcceptRequest
   name: AiAssistantAcceptRequest
   href: api/Seclai.Models.AiAssistantAcceptRequest.html
@@ -4187,6 +4957,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.AlertListOptions.TimeTo
   nameWithType: AlertListOptions.TimeTo
+- uid: Seclai.Models.AlertListOptions.VersionId
+  name: VersionId
+  href: api/Seclai.Models.AlertListOptions.html#Seclai_Models_AlertListOptions_VersionId
+  commentId: P:Seclai.Models.AlertListOptions.VersionId
+  fullName: Seclai.Models.AlertListOptions.VersionId
+  nameWithType: AlertListOptions.VersionId
+- uid: Seclai.Models.AlertListOptions.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.AlertListOptions.html#Seclai_Models_AlertListOptions_VersionId_
+  commentId: Overload:Seclai.Models.AlertListOptions.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.AlertListOptions.VersionId
+  nameWithType: AlertListOptions.VersionId
 - uid: Seclai.Models.AlertListResponse
   name: AlertListResponse
   href: api/Seclai.Models.AlertListResponse.html
@@ -9939,6 +10722,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.EvaluationResultListOptions.TimeTo
   nameWithType: EvaluationResultListOptions.TimeTo
+- uid: Seclai.Models.EvaluationResultListOptions.VersionId
+  name: VersionId
+  href: api/Seclai.Models.EvaluationResultListOptions.html#Seclai_Models_EvaluationResultListOptions_VersionId
+  commentId: P:Seclai.Models.EvaluationResultListOptions.VersionId
+  fullName: Seclai.Models.EvaluationResultListOptions.VersionId
+  nameWithType: EvaluationResultListOptions.VersionId
+- uid: Seclai.Models.EvaluationResultListOptions.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.EvaluationResultListOptions.html#Seclai_Models_EvaluationResultListOptions_VersionId_
+  commentId: Overload:Seclai.Models.EvaluationResultListOptions.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.EvaluationResultListOptions.VersionId
+  nameWithType: EvaluationResultListOptions.VersionId
 - uid: Seclai.Models.EvaluationResultListResponse
   name: EvaluationResultListResponse
   href: api/Seclai.Models.EvaluationResultListResponse.html
@@ -10437,6 +11233,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.EvaluationRunListOptions.TimeTo
   nameWithType: EvaluationRunListOptions.TimeTo
+- uid: Seclai.Models.EvaluationRunListOptions.VersionId
+  name: VersionId
+  href: api/Seclai.Models.EvaluationRunListOptions.html#Seclai_Models_EvaluationRunListOptions_VersionId
+  commentId: P:Seclai.Models.EvaluationRunListOptions.VersionId
+  fullName: Seclai.Models.EvaluationRunListOptions.VersionId
+  nameWithType: EvaluationRunListOptions.VersionId
+- uid: Seclai.Models.EvaluationRunListOptions.VersionId*
+  name: VersionId
+  href: api/Seclai.Models.EvaluationRunListOptions.html#Seclai_Models_EvaluationRunListOptions_VersionId_
+  commentId: Overload:Seclai.Models.EvaluationRunListOptions.VersionId
+  isSpec: "True"
+  fullName: Seclai.Models.EvaluationRunListOptions.VersionId
+  nameWithType: EvaluationRunListOptions.VersionId
 - uid: Seclai.Models.EvaluationRunSummaryListResponse
   name: EvaluationRunSummaryListResponse
   href: api/Seclai.Models.EvaluationRunSummaryListResponse.html
@@ -13846,6 +14655,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.MetadataKeysResponse.AgentId
   nameWithType: MetadataKeysResponse.AgentId
+- uid: Seclai.Models.MetadataKeysResponse.ChangeId
+  name: ChangeId
+  href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_ChangeId
+  commentId: P:Seclai.Models.MetadataKeysResponse.ChangeId
+  fullName: Seclai.Models.MetadataKeysResponse.ChangeId
+  nameWithType: MetadataKeysResponse.ChangeId
+- uid: Seclai.Models.MetadataKeysResponse.ChangeId*
+  name: ChangeId
+  href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_ChangeId_
+  commentId: Overload:Seclai.Models.MetadataKeysResponse.ChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.MetadataKeysResponse.ChangeId
+  nameWithType: MetadataKeysResponse.ChangeId
 - uid: Seclai.Models.MetadataKeysResponse.DeclarableKeys
   name: DeclarableKeys
   href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_DeclarableKeys
@@ -13859,6 +14681,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.MetadataKeysResponse.DeclarableKeys
   nameWithType: MetadataKeysResponse.DeclarableKeys
+- uid: Seclai.Models.MetadataKeysResponse.LiveChangeId
+  name: LiveChangeId
+  href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_LiveChangeId
+  commentId: P:Seclai.Models.MetadataKeysResponse.LiveChangeId
+  fullName: Seclai.Models.MetadataKeysResponse.LiveChangeId
+  nameWithType: MetadataKeysResponse.LiveChangeId
+- uid: Seclai.Models.MetadataKeysResponse.LiveChangeId*
+  name: LiveChangeId
+  href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_LiveChangeId_
+  commentId: Overload:Seclai.Models.MetadataKeysResponse.LiveChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.MetadataKeysResponse.LiveChangeId
+  nameWithType: MetadataKeysResponse.LiveChangeId
 - uid: Seclai.Models.MetadataKeysResponse.MetadataKeys
   name: MetadataKeys
   href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_MetadataKeys
@@ -13885,6 +14720,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.MetadataKeysResponse.TriggerId
   nameWithType: MetadataKeysResponse.TriggerId
+- uid: Seclai.Models.MetadataKeysResponse.VersionWarnings
+  name: VersionWarnings
+  href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_VersionWarnings
+  commentId: P:Seclai.Models.MetadataKeysResponse.VersionWarnings
+  fullName: Seclai.Models.MetadataKeysResponse.VersionWarnings
+  nameWithType: MetadataKeysResponse.VersionWarnings
+- uid: Seclai.Models.MetadataKeysResponse.VersionWarnings*
+  name: VersionWarnings
+  href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_VersionWarnings_
+  commentId: Overload:Seclai.Models.MetadataKeysResponse.VersionWarnings
+  isSpec: "True"
+  fullName: Seclai.Models.MetadataKeysResponse.VersionWarnings
+  nameWithType: MetadataKeysResponse.VersionWarnings
 - uid: Seclai.Models.MetadataKeysResponse.Warnings
   name: Warnings
   href: api/Seclai.Models.MetadataKeysResponse.html#Seclai_Models_MetadataKeysResponse_Warnings
@@ -16511,6 +17359,207 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.RunAgentAndPollOptions.Timeout
   nameWithType: RunAgentAndPollOptions.Timeout
+- uid: Seclai.Models.RunSettingsResponse
+  name: RunSettingsResponse
+  href: api/Seclai.Models.RunSettingsResponse.html
+  commentId: T:Seclai.Models.RunSettingsResponse
+  fullName: Seclai.Models.RunSettingsResponse
+  nameWithType: RunSettingsResponse
+- uid: Seclai.Models.RunSettingsResponse.AcceptedAttachments
+  name: AcceptedAttachments
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_AcceptedAttachments
+  commentId: P:Seclai.Models.RunSettingsResponse.AcceptedAttachments
+  fullName: Seclai.Models.RunSettingsResponse.AcceptedAttachments
+  nameWithType: RunSettingsResponse.AcceptedAttachments
+- uid: Seclai.Models.RunSettingsResponse.AcceptedAttachments*
+  name: AcceptedAttachments
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_AcceptedAttachments_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.AcceptedAttachments
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.AcceptedAttachments
+  nameWithType: RunSettingsResponse.AcceptedAttachments
+- uid: Seclai.Models.RunSettingsResponse.AllowEmptyInput
+  name: AllowEmptyInput
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_AllowEmptyInput
+  commentId: P:Seclai.Models.RunSettingsResponse.AllowEmptyInput
+  fullName: Seclai.Models.RunSettingsResponse.AllowEmptyInput
+  nameWithType: RunSettingsResponse.AllowEmptyInput
+- uid: Seclai.Models.RunSettingsResponse.AllowEmptyInput*
+  name: AllowEmptyInput
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_AllowEmptyInput_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.AllowEmptyInput
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.AllowEmptyInput
+  nameWithType: RunSettingsResponse.AllowEmptyInput
+- uid: Seclai.Models.RunSettingsResponse.DefaultInput
+  name: DefaultInput
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_DefaultInput
+  commentId: P:Seclai.Models.RunSettingsResponse.DefaultInput
+  fullName: Seclai.Models.RunSettingsResponse.DefaultInput
+  nameWithType: RunSettingsResponse.DefaultInput
+- uid: Seclai.Models.RunSettingsResponse.DefaultInput*
+  name: DefaultInput
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_DefaultInput_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.DefaultInput
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.DefaultInput
+  nameWithType: RunSettingsResponse.DefaultInput
+- uid: Seclai.Models.RunSettingsResponse.EmailSkipsParserNamedFiles
+  name: EmailSkipsParserNamedFiles
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_EmailSkipsParserNamedFiles
+  commentId: P:Seclai.Models.RunSettingsResponse.EmailSkipsParserNamedFiles
+  fullName: Seclai.Models.RunSettingsResponse.EmailSkipsParserNamedFiles
+  nameWithType: RunSettingsResponse.EmailSkipsParserNamedFiles
+- uid: Seclai.Models.RunSettingsResponse.EmailSkipsParserNamedFiles*
+  name: EmailSkipsParserNamedFiles
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_EmailSkipsParserNamedFiles_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.EmailSkipsParserNamedFiles
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.EmailSkipsParserNamedFiles
+  nameWithType: RunSettingsResponse.EmailSkipsParserNamedFiles
+- uid: Seclai.Models.RunSettingsResponse.Input
+  name: Input
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_Input
+  commentId: P:Seclai.Models.RunSettingsResponse.Input
+  fullName: Seclai.Models.RunSettingsResponse.Input
+  nameWithType: RunSettingsResponse.Input
+- uid: Seclai.Models.RunSettingsResponse.Input*
+  name: Input
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_Input_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.Input
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.Input
+  nameWithType: RunSettingsResponse.Input
+- uid: Seclai.Models.RunSettingsResponse.InputContentType
+  name: InputContentType
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_InputContentType
+  commentId: P:Seclai.Models.RunSettingsResponse.InputContentType
+  fullName: Seclai.Models.RunSettingsResponse.InputContentType
+  nameWithType: RunSettingsResponse.InputContentType
+- uid: Seclai.Models.RunSettingsResponse.InputContentType*
+  name: InputContentType
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_InputContentType_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.InputContentType
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.InputContentType
+  nameWithType: RunSettingsResponse.InputContentType
+- uid: Seclai.Models.RunSettingsResponse.Metadata
+  name: Metadata
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_Metadata
+  commentId: P:Seclai.Models.RunSettingsResponse.Metadata
+  fullName: Seclai.Models.RunSettingsResponse.Metadata
+  nameWithType: RunSettingsResponse.Metadata
+- uid: Seclai.Models.RunSettingsResponse.Metadata*
+  name: Metadata
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_Metadata_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.Metadata
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.Metadata
+  nameWithType: RunSettingsResponse.Metadata
+- uid: Seclai.Models.RunSettingsResponse.MetadataKeys
+  name: MetadataKeys
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_MetadataKeys
+  commentId: P:Seclai.Models.RunSettingsResponse.MetadataKeys
+  fullName: Seclai.Models.RunSettingsResponse.MetadataKeys
+  nameWithType: RunSettingsResponse.MetadataKeys
+- uid: Seclai.Models.RunSettingsResponse.MetadataKeys*
+  name: MetadataKeys
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_MetadataKeys_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.MetadataKeys
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.MetadataKeys
+  nameWithType: RunSettingsResponse.MetadataKeys
+- uid: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackEnabled
+  name: PromptModelAutoRollbackEnabled
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_PromptModelAutoRollbackEnabled
+  commentId: P:Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackEnabled
+  fullName: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackEnabled
+  nameWithType: RunSettingsResponse.PromptModelAutoRollbackEnabled
+- uid: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackEnabled*
+  name: PromptModelAutoRollbackEnabled
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_PromptModelAutoRollbackEnabled_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackEnabled
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackEnabled
+  nameWithType: RunSettingsResponse.PromptModelAutoRollbackEnabled
+- uid: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackTriggers
+  name: PromptModelAutoRollbackTriggers
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_PromptModelAutoRollbackTriggers
+  commentId: P:Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackTriggers
+  fullName: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackTriggers
+  nameWithType: RunSettingsResponse.PromptModelAutoRollbackTriggers
+- uid: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackTriggers*
+  name: PromptModelAutoRollbackTriggers
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_PromptModelAutoRollbackTriggers_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackTriggers
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.PromptModelAutoRollbackTriggers
+  nameWithType: RunSettingsResponse.PromptModelAutoRollbackTriggers
+- uid: Seclai.Models.RunSettingsResponse.PromptModelAutoUpgradeStrategy
+  name: PromptModelAutoUpgradeStrategy
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_PromptModelAutoUpgradeStrategy
+  commentId: P:Seclai.Models.RunSettingsResponse.PromptModelAutoUpgradeStrategy
+  fullName: Seclai.Models.RunSettingsResponse.PromptModelAutoUpgradeStrategy
+  nameWithType: RunSettingsResponse.PromptModelAutoUpgradeStrategy
+- uid: Seclai.Models.RunSettingsResponse.PromptModelAutoUpgradeStrategy*
+  name: PromptModelAutoUpgradeStrategy
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_PromptModelAutoUpgradeStrategy_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.PromptModelAutoUpgradeStrategy
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.PromptModelAutoUpgradeStrategy
+  nameWithType: RunSettingsResponse.PromptModelAutoUpgradeStrategy
+- uid: Seclai.Models.RunSettingsResponse.SlackForm
+  name: SlackForm
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackForm
+  commentId: P:Seclai.Models.RunSettingsResponse.SlackForm
+  fullName: Seclai.Models.RunSettingsResponse.SlackForm
+  nameWithType: RunSettingsResponse.SlackForm
+- uid: Seclai.Models.RunSettingsResponse.SlackForm*
+  name: SlackForm
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackForm_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.SlackForm
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.SlackForm
+  nameWithType: RunSettingsResponse.SlackForm
+- uid: Seclai.Models.RunSettingsResponse.SlackIncludeInvokerEmail
+  name: SlackIncludeInvokerEmail
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackIncludeInvokerEmail
+  commentId: P:Seclai.Models.RunSettingsResponse.SlackIncludeInvokerEmail
+  fullName: Seclai.Models.RunSettingsResponse.SlackIncludeInvokerEmail
+  nameWithType: RunSettingsResponse.SlackIncludeInvokerEmail
+- uid: Seclai.Models.RunSettingsResponse.SlackIncludeInvokerEmail*
+  name: SlackIncludeInvokerEmail
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackIncludeInvokerEmail_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.SlackIncludeInvokerEmail
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.SlackIncludeInvokerEmail
+  nameWithType: RunSettingsResponse.SlackIncludeInvokerEmail
+- uid: Seclai.Models.RunSettingsResponse.SlackNotifyFailureAfterAnswer
+  name: SlackNotifyFailureAfterAnswer
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackNotifyFailureAfterAnswer
+  commentId: P:Seclai.Models.RunSettingsResponse.SlackNotifyFailureAfterAnswer
+  fullName: Seclai.Models.RunSettingsResponse.SlackNotifyFailureAfterAnswer
+  nameWithType: RunSettingsResponse.SlackNotifyFailureAfterAnswer
+- uid: Seclai.Models.RunSettingsResponse.SlackNotifyFailureAfterAnswer*
+  name: SlackNotifyFailureAfterAnswer
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackNotifyFailureAfterAnswer_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.SlackNotifyFailureAfterAnswer
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.SlackNotifyFailureAfterAnswer
+  nameWithType: RunSettingsResponse.SlackNotifyFailureAfterAnswer
+- uid: Seclai.Models.RunSettingsResponse.SlackVisibility
+  name: SlackVisibility
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackVisibility
+  commentId: P:Seclai.Models.RunSettingsResponse.SlackVisibility
+  fullName: Seclai.Models.RunSettingsResponse.SlackVisibility
+  nameWithType: RunSettingsResponse.SlackVisibility
+- uid: Seclai.Models.RunSettingsResponse.SlackVisibility*
+  name: SlackVisibility
+  href: api/Seclai.Models.RunSettingsResponse.html#Seclai_Models_RunSettingsResponse_SlackVisibility_
+  commentId: Overload:Seclai.Models.RunSettingsResponse.SlackVisibility
+  isSpec: "True"
+  fullName: Seclai.Models.RunSettingsResponse.SlackVisibility
+  nameWithType: RunSettingsResponse.SlackVisibility
 - uid: Seclai.Models.RunStreamingAgentAndWaitOptions
   name: RunStreamingAgentAndWaitOptions
   href: api/Seclai.Models.RunStreamingAgentAndWaitOptions.html
@@ -16671,6 +17720,32 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.SetAcceptedAttachmentsRequest.AcceptedAttachments
   nameWithType: SetAcceptedAttachmentsRequest.AcceptedAttachments
+- uid: Seclai.Models.SetAcceptedAttachmentsRequest.AutoPromote
+  name: AutoPromote
+  href: api/Seclai.Models.SetAcceptedAttachmentsRequest.html#Seclai_Models_SetAcceptedAttachmentsRequest_AutoPromote
+  commentId: P:Seclai.Models.SetAcceptedAttachmentsRequest.AutoPromote
+  fullName: Seclai.Models.SetAcceptedAttachmentsRequest.AutoPromote
+  nameWithType: SetAcceptedAttachmentsRequest.AutoPromote
+- uid: Seclai.Models.SetAcceptedAttachmentsRequest.AutoPromote*
+  name: AutoPromote
+  href: api/Seclai.Models.SetAcceptedAttachmentsRequest.html#Seclai_Models_SetAcceptedAttachmentsRequest_AutoPromote_
+  commentId: Overload:Seclai.Models.SetAcceptedAttachmentsRequest.AutoPromote
+  isSpec: "True"
+  fullName: Seclai.Models.SetAcceptedAttachmentsRequest.AutoPromote
+  nameWithType: SetAcceptedAttachmentsRequest.AutoPromote
+- uid: Seclai.Models.SetAcceptedAttachmentsRequest.ExpectedChangeId
+  name: ExpectedChangeId
+  href: api/Seclai.Models.SetAcceptedAttachmentsRequest.html#Seclai_Models_SetAcceptedAttachmentsRequest_ExpectedChangeId
+  commentId: P:Seclai.Models.SetAcceptedAttachmentsRequest.ExpectedChangeId
+  fullName: Seclai.Models.SetAcceptedAttachmentsRequest.ExpectedChangeId
+  nameWithType: SetAcceptedAttachmentsRequest.ExpectedChangeId
+- uid: Seclai.Models.SetAcceptedAttachmentsRequest.ExpectedChangeId*
+  name: ExpectedChangeId
+  href: api/Seclai.Models.SetAcceptedAttachmentsRequest.html#Seclai_Models_SetAcceptedAttachmentsRequest_ExpectedChangeId_
+  commentId: Overload:Seclai.Models.SetAcceptedAttachmentsRequest.ExpectedChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.SetAcceptedAttachmentsRequest.ExpectedChangeId
+  nameWithType: SetAcceptedAttachmentsRequest.ExpectedChangeId
 - uid: Seclai.Models.SetAutoBlockModeRequest
   name: SetAutoBlockModeRequest
   href: api/Seclai.Models.SetAutoBlockModeRequest.html
@@ -16799,6 +17874,32 @@ references:
   fullName.vb: Seclai.Models.SetMetadataKeysRequest.New
   nameWithType: SetMetadataKeysRequest.SetMetadataKeysRequest
   nameWithType.vb: SetMetadataKeysRequest.New
+- uid: Seclai.Models.SetMetadataKeysRequest.AutoPromote
+  name: AutoPromote
+  href: api/Seclai.Models.SetMetadataKeysRequest.html#Seclai_Models_SetMetadataKeysRequest_AutoPromote
+  commentId: P:Seclai.Models.SetMetadataKeysRequest.AutoPromote
+  fullName: Seclai.Models.SetMetadataKeysRequest.AutoPromote
+  nameWithType: SetMetadataKeysRequest.AutoPromote
+- uid: Seclai.Models.SetMetadataKeysRequest.AutoPromote*
+  name: AutoPromote
+  href: api/Seclai.Models.SetMetadataKeysRequest.html#Seclai_Models_SetMetadataKeysRequest_AutoPromote_
+  commentId: Overload:Seclai.Models.SetMetadataKeysRequest.AutoPromote
+  isSpec: "True"
+  fullName: Seclai.Models.SetMetadataKeysRequest.AutoPromote
+  nameWithType: SetMetadataKeysRequest.AutoPromote
+- uid: Seclai.Models.SetMetadataKeysRequest.ExpectedChangeId
+  name: ExpectedChangeId
+  href: api/Seclai.Models.SetMetadataKeysRequest.html#Seclai_Models_SetMetadataKeysRequest_ExpectedChangeId
+  commentId: P:Seclai.Models.SetMetadataKeysRequest.ExpectedChangeId
+  fullName: Seclai.Models.SetMetadataKeysRequest.ExpectedChangeId
+  nameWithType: SetMetadataKeysRequest.ExpectedChangeId
+- uid: Seclai.Models.SetMetadataKeysRequest.ExpectedChangeId*
+  name: ExpectedChangeId
+  href: api/Seclai.Models.SetMetadataKeysRequest.html#Seclai_Models_SetMetadataKeysRequest_ExpectedChangeId_
+  commentId: Overload:Seclai.Models.SetMetadataKeysRequest.ExpectedChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.SetMetadataKeysRequest.ExpectedChangeId
+  nameWithType: SetMetadataKeysRequest.ExpectedChangeId
 - uid: Seclai.Models.SetMetadataKeysRequest.MetadataKeys
   name: MetadataKeys
   href: api/Seclai.Models.SetMetadataKeysRequest.html#Seclai_Models_SetMetadataKeysRequest_MetadataKeys
@@ -16857,6 +17958,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.SetSlackTriggerConfigRequest.AllowDms
   nameWithType: SetSlackTriggerConfigRequest.AllowDms
+- uid: Seclai.Models.SetSlackTriggerConfigRequest.AutoPromote
+  name: AutoPromote
+  href: api/Seclai.Models.SetSlackTriggerConfigRequest.html#Seclai_Models_SetSlackTriggerConfigRequest_AutoPromote
+  commentId: P:Seclai.Models.SetSlackTriggerConfigRequest.AutoPromote
+  fullName: Seclai.Models.SetSlackTriggerConfigRequest.AutoPromote
+  nameWithType: SetSlackTriggerConfigRequest.AutoPromote
+- uid: Seclai.Models.SetSlackTriggerConfigRequest.AutoPromote*
+  name: AutoPromote
+  href: api/Seclai.Models.SetSlackTriggerConfigRequest.html#Seclai_Models_SetSlackTriggerConfigRequest_AutoPromote_
+  commentId: Overload:Seclai.Models.SetSlackTriggerConfigRequest.AutoPromote
+  isSpec: "True"
+  fullName: Seclai.Models.SetSlackTriggerConfigRequest.AutoPromote
+  nameWithType: SetSlackTriggerConfigRequest.AutoPromote
 - uid: Seclai.Models.SetSlackTriggerConfigRequest.ChannelIds
   name: ChannelIds
   href: api/Seclai.Models.SetSlackTriggerConfigRequest.html#Seclai_Models_SetSlackTriggerConfigRequest_ChannelIds
@@ -16870,6 +17984,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.SetSlackTriggerConfigRequest.ChannelIds
   nameWithType: SetSlackTriggerConfigRequest.ChannelIds
+- uid: Seclai.Models.SetSlackTriggerConfigRequest.ExpectedChangeId
+  name: ExpectedChangeId
+  href: api/Seclai.Models.SetSlackTriggerConfigRequest.html#Seclai_Models_SetSlackTriggerConfigRequest_ExpectedChangeId
+  commentId: P:Seclai.Models.SetSlackTriggerConfigRequest.ExpectedChangeId
+  fullName: Seclai.Models.SetSlackTriggerConfigRequest.ExpectedChangeId
+  nameWithType: SetSlackTriggerConfigRequest.ExpectedChangeId
+- uid: Seclai.Models.SetSlackTriggerConfigRequest.ExpectedChangeId*
+  name: ExpectedChangeId
+  href: api/Seclai.Models.SetSlackTriggerConfigRequest.html#Seclai_Models_SetSlackTriggerConfigRequest_ExpectedChangeId_
+  commentId: Overload:Seclai.Models.SetSlackTriggerConfigRequest.ExpectedChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.SetSlackTriggerConfigRequest.ExpectedChangeId
+  nameWithType: SetSlackTriggerConfigRequest.ExpectedChangeId
 - uid: Seclai.Models.SetSlackTriggerConfigRequest.Form
   name: Form
   href: api/Seclai.Models.SetSlackTriggerConfigRequest.html#Seclai_Models_SetSlackTriggerConfigRequest_Form
@@ -17239,6 +18366,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.SlackTriggerConfigResponse.AllowDms
   nameWithType: SlackTriggerConfigResponse.AllowDms
+- uid: Seclai.Models.SlackTriggerConfigResponse.ChangeId
+  name: ChangeId
+  href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_ChangeId
+  commentId: P:Seclai.Models.SlackTriggerConfigResponse.ChangeId
+  fullName: Seclai.Models.SlackTriggerConfigResponse.ChangeId
+  nameWithType: SlackTriggerConfigResponse.ChangeId
+- uid: Seclai.Models.SlackTriggerConfigResponse.ChangeId*
+  name: ChangeId
+  href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_ChangeId_
+  commentId: Overload:Seclai.Models.SlackTriggerConfigResponse.ChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.SlackTriggerConfigResponse.ChangeId
+  nameWithType: SlackTriggerConfigResponse.ChangeId
 - uid: Seclai.Models.SlackTriggerConfigResponse.ChannelIds
   name: ChannelIds
   href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_ChannelIds
@@ -17278,6 +18418,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.SlackTriggerConfigResponse.IncludeInvokerEmail
   nameWithType: SlackTriggerConfigResponse.IncludeInvokerEmail
+- uid: Seclai.Models.SlackTriggerConfigResponse.LiveChangeId
+  name: LiveChangeId
+  href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_LiveChangeId
+  commentId: P:Seclai.Models.SlackTriggerConfigResponse.LiveChangeId
+  fullName: Seclai.Models.SlackTriggerConfigResponse.LiveChangeId
+  nameWithType: SlackTriggerConfigResponse.LiveChangeId
+- uid: Seclai.Models.SlackTriggerConfigResponse.LiveChangeId*
+  name: LiveChangeId
+  href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_LiveChangeId_
+  commentId: Overload:Seclai.Models.SlackTriggerConfigResponse.LiveChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.SlackTriggerConfigResponse.LiveChangeId
+  nameWithType: SlackTriggerConfigResponse.LiveChangeId
 - uid: Seclai.Models.SlackTriggerConfigResponse.MaxTurns
   name: MaxTurns
   href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_MaxTurns
@@ -17408,6 +18561,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.SlackTriggerConfigResponse.TurnsEnabled
   nameWithType: SlackTriggerConfigResponse.TurnsEnabled
+- uid: Seclai.Models.SlackTriggerConfigResponse.VersionWarnings
+  name: VersionWarnings
+  href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_VersionWarnings
+  commentId: P:Seclai.Models.SlackTriggerConfigResponse.VersionWarnings
+  fullName: Seclai.Models.SlackTriggerConfigResponse.VersionWarnings
+  nameWithType: SlackTriggerConfigResponse.VersionWarnings
+- uid: Seclai.Models.SlackTriggerConfigResponse.VersionWarnings*
+  name: VersionWarnings
+  href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_VersionWarnings_
+  commentId: Overload:Seclai.Models.SlackTriggerConfigResponse.VersionWarnings
+  isSpec: "True"
+  fullName: Seclai.Models.SlackTriggerConfigResponse.VersionWarnings
+  nameWithType: SlackTriggerConfigResponse.VersionWarnings
 - uid: Seclai.Models.SlackTriggerConfigResponse.Visibility
   name: Visibility
   href: api/Seclai.Models.SlackTriggerConfigResponse.html#Seclai_Models_SlackTriggerConfigResponse_Visibility
@@ -19541,6 +20707,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.UpdateAgentDefinitionRequest.AcceptedAttachments
   nameWithType: UpdateAgentDefinitionRequest.AcceptedAttachments
+- uid: Seclai.Models.UpdateAgentDefinitionRequest.AutoPromote
+  name: AutoPromote
+  href: api/Seclai.Models.UpdateAgentDefinitionRequest.html#Seclai_Models_UpdateAgentDefinitionRequest_AutoPromote
+  commentId: P:Seclai.Models.UpdateAgentDefinitionRequest.AutoPromote
+  fullName: Seclai.Models.UpdateAgentDefinitionRequest.AutoPromote
+  nameWithType: UpdateAgentDefinitionRequest.AutoPromote
+- uid: Seclai.Models.UpdateAgentDefinitionRequest.AutoPromote*
+  name: AutoPromote
+  href: api/Seclai.Models.UpdateAgentDefinitionRequest.html#Seclai_Models_UpdateAgentDefinitionRequest_AutoPromote_
+  commentId: Overload:Seclai.Models.UpdateAgentDefinitionRequest.AutoPromote
+  isSpec: "True"
+  fullName: Seclai.Models.UpdateAgentDefinitionRequest.AutoPromote
+  nameWithType: UpdateAgentDefinitionRequest.AutoPromote
 - uid: Seclai.Models.UpdateAgentDefinitionRequest.Definition
   name: Definition
   href: api/Seclai.Models.UpdateAgentDefinitionRequest.html#Seclai_Models_UpdateAgentDefinitionRequest_Definition
@@ -19599,6 +20778,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.UpdateAgentRequest.ApplyImportRunLimits
   nameWithType: UpdateAgentRequest.ApplyImportRunLimits
+- uid: Seclai.Models.UpdateAgentRequest.AutoPromote
+  name: AutoPromote
+  href: api/Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_AutoPromote
+  commentId: P:Seclai.Models.UpdateAgentRequest.AutoPromote
+  fullName: Seclai.Models.UpdateAgentRequest.AutoPromote
+  nameWithType: UpdateAgentRequest.AutoPromote
+- uid: Seclai.Models.UpdateAgentRequest.AutoPromote*
+  name: AutoPromote
+  href: api/Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_AutoPromote_
+  commentId: Overload:Seclai.Models.UpdateAgentRequest.AutoPromote
+  isSpec: "True"
+  fullName: Seclai.Models.UpdateAgentRequest.AutoPromote
+  nameWithType: UpdateAgentRequest.AutoPromote
 - uid: Seclai.Models.UpdateAgentRequest.DefaultEvaluationTier
   name: DefaultEvaluationTier
   href: api/Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_DefaultEvaluationTier
@@ -19651,6 +20843,19 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.UpdateAgentRequest.EvaluationMode
   nameWithType: UpdateAgentRequest.EvaluationMode
+- uid: Seclai.Models.UpdateAgentRequest.ExpectedChangeId
+  name: ExpectedChangeId
+  href: api/Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_ExpectedChangeId
+  commentId: P:Seclai.Models.UpdateAgentRequest.ExpectedChangeId
+  fullName: Seclai.Models.UpdateAgentRequest.ExpectedChangeId
+  nameWithType: UpdateAgentRequest.ExpectedChangeId
+- uid: Seclai.Models.UpdateAgentRequest.ExpectedChangeId*
+  name: ExpectedChangeId
+  href: api/Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_ExpectedChangeId_
+  commentId: Overload:Seclai.Models.UpdateAgentRequest.ExpectedChangeId
+  isSpec: "True"
+  fullName: Seclai.Models.UpdateAgentRequest.ExpectedChangeId
+  nameWithType: UpdateAgentRequest.ExpectedChangeId
 - uid: Seclai.Models.UpdateAgentRequest.IsPublic
   name: IsPublic
   href: api/Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_IsPublic
@@ -20984,6 +22189,57 @@ references:
   isSpec: "True"
   fullName: Seclai.Models.VariantOptionResponse.Value
   nameWithType: VariantOptionResponse.Value
+- uid: Seclai.Models.VersionTagNameListResponse
+  name: VersionTagNameListResponse
+  href: api/Seclai.Models.VersionTagNameListResponse.html
+  commentId: T:Seclai.Models.VersionTagNameListResponse
+  fullName: Seclai.Models.VersionTagNameListResponse
+  nameWithType: VersionTagNameListResponse
+- uid: Seclai.Models.VersionTagNameListResponse.Data
+  name: Data
+  href: api/Seclai.Models.VersionTagNameListResponse.html#Seclai_Models_VersionTagNameListResponse_Data
+  commentId: P:Seclai.Models.VersionTagNameListResponse.Data
+  fullName: Seclai.Models.VersionTagNameListResponse.Data
+  nameWithType: VersionTagNameListResponse.Data
+- uid: Seclai.Models.VersionTagNameListResponse.Data*
+  name: Data
+  href: api/Seclai.Models.VersionTagNameListResponse.html#Seclai_Models_VersionTagNameListResponse_Data_
+  commentId: Overload:Seclai.Models.VersionTagNameListResponse.Data
+  isSpec: "True"
+  fullName: Seclai.Models.VersionTagNameListResponse.Data
+  nameWithType: VersionTagNameListResponse.Data
+- uid: Seclai.Models.VersionTagNameListResponse.Pagination
+  name: Pagination
+  href: api/Seclai.Models.VersionTagNameListResponse.html#Seclai_Models_VersionTagNameListResponse_Pagination
+  commentId: P:Seclai.Models.VersionTagNameListResponse.Pagination
+  fullName: Seclai.Models.VersionTagNameListResponse.Pagination
+  nameWithType: VersionTagNameListResponse.Pagination
+- uid: Seclai.Models.VersionTagNameListResponse.Pagination*
+  name: Pagination
+  href: api/Seclai.Models.VersionTagNameListResponse.html#Seclai_Models_VersionTagNameListResponse_Pagination_
+  commentId: Overload:Seclai.Models.VersionTagNameListResponse.Pagination
+  isSpec: "True"
+  fullName: Seclai.Models.VersionTagNameListResponse.Pagination
+  nameWithType: VersionTagNameListResponse.Pagination
+- uid: Seclai.Models.VersionTagNameResponse
+  name: VersionTagNameResponse
+  href: api/Seclai.Models.VersionTagNameResponse.html
+  commentId: T:Seclai.Models.VersionTagNameResponse
+  fullName: Seclai.Models.VersionTagNameResponse
+  nameWithType: VersionTagNameResponse
+- uid: Seclai.Models.VersionTagNameResponse.Name
+  name: Name
+  href: api/Seclai.Models.VersionTagNameResponse.html#Seclai_Models_VersionTagNameResponse_Name
+  commentId: P:Seclai.Models.VersionTagNameResponse.Name
+  fullName: Seclai.Models.VersionTagNameResponse.Name
+  nameWithType: VersionTagNameResponse.Name
+- uid: Seclai.Models.VersionTagNameResponse.Name*
+  name: Name
+  href: api/Seclai.Models.VersionTagNameResponse.html#Seclai_Models_VersionTagNameResponse_Name_
+  commentId: Overload:Seclai.Models.VersionTagNameResponse.Name
+  isSpec: "True"
+  fullName: Seclai.Models.VersionTagNameResponse.Name
+  nameWithType: VersionTagNameResponse.Name
 - uid: Seclai.SeclaiApiVersion
   name: SeclaiApiVersion
   href: api/Seclai.SeclaiApiVersion.html
@@ -21128,6 +22384,18 @@ references:
   commentId: F:Seclai.SeclaiApiVersion.V2026_11_19
   fullName: Seclai.SeclaiApiVersion.V2026_11_19
   nameWithType: SeclaiApiVersion.V2026_11_19
+- uid: Seclai.SeclaiApiVersion.V2026_12_04
+  name: V2026_12_04
+  href: api/Seclai.SeclaiApiVersion.html#Seclai_SeclaiApiVersion_V2026_12_04
+  commentId: F:Seclai.SeclaiApiVersion.V2026_12_04
+  fullName: Seclai.SeclaiApiVersion.V2026_12_04
+  nameWithType: SeclaiApiVersion.V2026_12_04
+- uid: Seclai.SeclaiApiVersion.V2026_12_05
+  name: V2026_12_05
+  href: api/Seclai.SeclaiApiVersion.html#Seclai_SeclaiApiVersion_V2026_12_05
+  commentId: F:Seclai.SeclaiApiVersion.V2026_12_05
+  fullName: Seclai.SeclaiApiVersion.V2026_12_05
+  nameWithType: SeclaiApiVersion.V2026_12_05
 - uid: Seclai.SeclaiAuth
   name: SeclaiAuth
   href: api/Seclai.SeclaiAuth.html
@@ -22409,6 +23677,22 @@ references:
   isSpec: "True"
   fullName: Seclai.SeclaiClient.GetAgentDefinitionAsync
   nameWithType: SeclaiClient.GetAgentDefinitionAsync
+- uid: Seclai.SeclaiClient.GetAgentDefinitionVersionAsync(System.String,System.String,System.Threading.CancellationToken)
+  name: GetAgentDefinitionVersionAsync(string, string, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_GetAgentDefinitionVersionAsync_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.GetAgentDefinitionVersionAsync(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: GetAgentDefinitionVersionAsync(String, String, CancellationToken)
+  fullName: Seclai.SeclaiClient.GetAgentDefinitionVersionAsync(string, string, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.GetAgentDefinitionVersionAsync(String, String, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.GetAgentDefinitionVersionAsync(string, string, CancellationToken)
+  nameWithType.vb: SeclaiClient.GetAgentDefinitionVersionAsync(String, String, CancellationToken)
+- uid: Seclai.SeclaiClient.GetAgentDefinitionVersionAsync*
+  name: GetAgentDefinitionVersionAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_GetAgentDefinitionVersionAsync_
+  commentId: Overload:Seclai.SeclaiClient.GetAgentDefinitionVersionAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.GetAgentDefinitionVersionAsync
+  nameWithType: SeclaiClient.GetAgentDefinitionVersionAsync
 - uid: Seclai.SeclaiClient.GetAgentInputUploadStatusAsync(System.String,System.String,System.Threading.CancellationToken)
   name: GetAgentInputUploadStatusAsync(string, string, CancellationToken)
   href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_GetAgentInputUploadStatusAsync_System_String_System_String_System_Threading_CancellationToken_
@@ -23091,6 +24375,38 @@ references:
   isSpec: "True"
   fullName: Seclai.SeclaiClient.ListAgentRunsAsync
   nameWithType: SeclaiClient.ListAgentRunsAsync
+- uid: Seclai.SeclaiClient.ListAgentVersionHistoryAsync(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
+  name: ListAgentVersionHistoryAsync(string, int?, int?, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListAgentVersionHistoryAsync_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.ListAgentVersionHistoryAsync(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
+  name.vb: ListAgentVersionHistoryAsync(String, Integer?, Integer?, CancellationToken)
+  fullName: Seclai.SeclaiClient.ListAgentVersionHistoryAsync(string, int?, int?, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.ListAgentVersionHistoryAsync(String, Integer?, Integer?, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.ListAgentVersionHistoryAsync(string, int?, int?, CancellationToken)
+  nameWithType.vb: SeclaiClient.ListAgentVersionHistoryAsync(String, Integer?, Integer?, CancellationToken)
+- uid: Seclai.SeclaiClient.ListAgentVersionHistoryAsync*
+  name: ListAgentVersionHistoryAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListAgentVersionHistoryAsync_
+  commentId: Overload:Seclai.SeclaiClient.ListAgentVersionHistoryAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.ListAgentVersionHistoryAsync
+  nameWithType: SeclaiClient.ListAgentVersionHistoryAsync
+- uid: Seclai.SeclaiClient.ListAgentVersionsAsync(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
+  name: ListAgentVersionsAsync(string, int?, int?, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListAgentVersionsAsync_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.ListAgentVersionsAsync(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
+  name.vb: ListAgentVersionsAsync(String, Integer?, Integer?, CancellationToken)
+  fullName: Seclai.SeclaiClient.ListAgentVersionsAsync(string, int?, int?, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.ListAgentVersionsAsync(String, Integer?, Integer?, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.ListAgentVersionsAsync(string, int?, int?, CancellationToken)
+  nameWithType.vb: SeclaiClient.ListAgentVersionsAsync(String, Integer?, Integer?, CancellationToken)
+- uid: Seclai.SeclaiClient.ListAgentVersionsAsync*
+  name: ListAgentVersionsAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListAgentVersionsAsync_
+  commentId: Overload:Seclai.SeclaiClient.ListAgentVersionsAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.ListAgentVersionsAsync
+  nameWithType: SeclaiClient.ListAgentVersionsAsync
 - uid: Seclai.SeclaiClient.ListAgentsAsync(System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
   name: ListAgentsAsync(int?, int?, CancellationToken)
   href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListAgentsAsync_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_
@@ -23692,6 +25008,22 @@ references:
   isSpec: "True"
   fullName: Seclai.SeclaiClient.ListSourcesAsync
   nameWithType: SeclaiClient.ListSourcesAsync
+- uid: Seclai.SeclaiClient.ListVersionTagNamesAsync(System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
+  name: ListVersionTagNamesAsync(int?, int?, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListVersionTagNamesAsync_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.ListVersionTagNamesAsync(System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)
+  name.vb: ListVersionTagNamesAsync(Integer?, Integer?, CancellationToken)
+  fullName: Seclai.SeclaiClient.ListVersionTagNamesAsync(int?, int?, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.ListVersionTagNamesAsync(Integer?, Integer?, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.ListVersionTagNamesAsync(int?, int?, CancellationToken)
+  nameWithType.vb: SeclaiClient.ListVersionTagNamesAsync(Integer?, Integer?, CancellationToken)
+- uid: Seclai.SeclaiClient.ListVersionTagNamesAsync*
+  name: ListVersionTagNamesAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListVersionTagNamesAsync_
+  commentId: Overload:Seclai.SeclaiClient.ListVersionTagNamesAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.ListVersionTagNamesAsync
+  nameWithType: SeclaiClient.ListVersionTagNamesAsync
 - uid: Seclai.SeclaiClient.MarkAgentAiSuggestionAsync(System.String,System.String,Seclai.Models.MarkAiSuggestionRequest,System.Threading.CancellationToken)
   name: MarkAgentAiSuggestionAsync(string, string, MarkAiSuggestionRequest, CancellationToken)
   href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_MarkAgentAiSuggestionAsync_System_String_System_String_Seclai_Models_MarkAiSuggestionRequest_System_Threading_CancellationToken_
@@ -23766,6 +25098,22 @@ references:
   isSpec: "True"
   fullName: Seclai.SeclaiClient.PreviewImportAgentAsync
   nameWithType: SeclaiClient.PreviewImportAgentAsync
+- uid: Seclai.SeclaiClient.PromoteAgentVersionAsync(System.String,System.String,System.Threading.CancellationToken)
+  name: PromoteAgentVersionAsync(string, string, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_PromoteAgentVersionAsync_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.PromoteAgentVersionAsync(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: PromoteAgentVersionAsync(String, String, CancellationToken)
+  fullName: Seclai.SeclaiClient.PromoteAgentVersionAsync(string, string, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.PromoteAgentVersionAsync(String, String, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.PromoteAgentVersionAsync(string, string, CancellationToken)
+  nameWithType.vb: SeclaiClient.PromoteAgentVersionAsync(String, String, CancellationToken)
+- uid: Seclai.SeclaiClient.PromoteAgentVersionAsync*
+  name: PromoteAgentVersionAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_PromoteAgentVersionAsync_
+  commentId: Overload:Seclai.SeclaiClient.PromoteAgentVersionAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.PromoteAgentVersionAsync
+  nameWithType: SeclaiClient.PromoteAgentVersionAsync
 - uid: Seclai.SeclaiClient.RemoveAgentEmailOptOutAsync(System.String,System.Threading.CancellationToken)
   name: RemoveAgentEmailOptOutAsync(string, CancellationToken)
   href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_RemoveAgentEmailOptOutAsync_System_String_System_Threading_CancellationToken_
@@ -23782,6 +25130,22 @@ references:
   isSpec: "True"
   fullName: Seclai.SeclaiClient.RemoveAgentEmailOptOutAsync
   nameWithType: SeclaiClient.RemoveAgentEmailOptOutAsync
+- uid: Seclai.SeclaiClient.RemoveAgentVersionTagAsync(System.String,System.String,System.Threading.CancellationToken)
+  name: RemoveAgentVersionTagAsync(string, string, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_RemoveAgentVersionTagAsync_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.RemoveAgentVersionTagAsync(System.String,System.String,System.Threading.CancellationToken)
+  name.vb: RemoveAgentVersionTagAsync(String, String, CancellationToken)
+  fullName: Seclai.SeclaiClient.RemoveAgentVersionTagAsync(string, string, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.RemoveAgentVersionTagAsync(String, String, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.RemoveAgentVersionTagAsync(string, string, CancellationToken)
+  nameWithType.vb: SeclaiClient.RemoveAgentVersionTagAsync(String, String, CancellationToken)
+- uid: Seclai.SeclaiClient.RemoveAgentVersionTagAsync*
+  name: RemoveAgentVersionTagAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_RemoveAgentVersionTagAsync_
+  commentId: Overload:Seclai.SeclaiClient.RemoveAgentVersionTagAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.RemoveAgentVersionTagAsync
+  nameWithType: SeclaiClient.RemoveAgentVersionTagAsync
 - uid: Seclai.SeclaiClient.RemoveEmailDomainAsync(System.String,System.Threading.CancellationToken)
   name: RemoveEmailDomainAsync(string, CancellationToken)
   href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_RemoveEmailDomainAsync_System_String_System_Threading_CancellationToken_
@@ -24011,6 +25375,22 @@ references:
   isSpec: "True"
   fullName: Seclai.SeclaiClient.SetAcceptedAttachmentsAsync
   nameWithType: SeclaiClient.SetAcceptedAttachmentsAsync
+- uid: Seclai.SeclaiClient.SetAgentVersionTagAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  name: SetAgentVersionTagAsync(string, string, string, CancellationToken)
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_SetAgentVersionTagAsync_System_String_System_String_System_String_System_Threading_CancellationToken_
+  commentId: M:Seclai.SeclaiClient.SetAgentVersionTagAsync(System.String,System.String,System.String,System.Threading.CancellationToken)
+  name.vb: SetAgentVersionTagAsync(String, String, String, CancellationToken)
+  fullName: Seclai.SeclaiClient.SetAgentVersionTagAsync(string, string, string, System.Threading.CancellationToken)
+  fullName.vb: Seclai.SeclaiClient.SetAgentVersionTagAsync(String, String, String, System.Threading.CancellationToken)
+  nameWithType: SeclaiClient.SetAgentVersionTagAsync(string, string, string, CancellationToken)
+  nameWithType.vb: SeclaiClient.SetAgentVersionTagAsync(String, String, String, CancellationToken)
+- uid: Seclai.SeclaiClient.SetAgentVersionTagAsync*
+  name: SetAgentVersionTagAsync
+  href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_SetAgentVersionTagAsync_
+  commentId: Overload:Seclai.SeclaiClient.SetAgentVersionTagAsync
+  isSpec: "True"
+  fullName: Seclai.SeclaiClient.SetAgentVersionTagAsync
+  nameWithType: SeclaiClient.SetAgentVersionTagAsync
 - uid: Seclai.SeclaiClient.SetAutoBlockModeAsync(Seclai.Models.SetAutoBlockModeRequest,System.Threading.CancellationToken)
   name: SetAutoBlockModeAsync(SetAutoBlockModeRequest, CancellationToken)
   href: api/Seclai.SeclaiClient.html#Seclai_SeclaiClient_SetAutoBlockModeAsync_Seclai_Models_SetAutoBlockModeRequest_System_Threading_CancellationToken_

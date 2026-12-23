@@ -526,6 +526,104 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionLedgerEntryResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionLedgerEntryResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionLedgerEntryResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionLedgerEntryResponse.yml\" sourcestartlinenumber=\"1\">One move of an agent's live version or of a version tag.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionLedgerResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionLedgerResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionLedgerResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionLedgerResponse.yml\" sourcestartlinenumber=\"1\">A page of the moves of an agent's live version and version tags, newest first.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionListResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionListResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionListResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionListResponse.yml\" sourcestartlinenumber=\"1\">A page of an agent's versions, newest first.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionPromoteResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionPromoteResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionPromoteResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionPromoteResponse.yml\" sourcestartlinenumber=\"1\">The result of <xref href=\"Seclai.SeclaiClient.PromoteAgentVersionAsync(System.String%2cSystem.String%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionPromotionResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionPromotionResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionPromotionResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionPromotionResponse.yml\" sourcestartlinenumber=\"1\">How a version went live.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionResponse.yml\" sourcestartlinenumber=\"1\">A saved version of an agent.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.AgentVersionTagResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.AgentVersionTagResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.AgentVersionTagResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.AgentVersionTagResponse.yml\" sourcestartlinenumber=\"1\">Where a version tag is after <xref href=\"Seclai.SeclaiClient.SetAgentVersionTagAsync(System.String%2cSystem.String%2cSystem.String%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref> or <xref href=\"Seclai.SeclaiClient.RemoveAgentVersionTagAsync(System.String%2cSystem.String%2cSystem.Threading.CancellationToken)\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "build/api/Seclai.Models.AiAssistantAcceptRequest.yml",
       "output": {
         ".html": {
@@ -2710,6 +2808,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.RunSettingsResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.RunSettingsResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.RunSettingsResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.RunSettingsResponse.yml\" sourcestartlinenumber=\"1\">The settings an agent version runs with.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "build/api/Seclai.Models.RunStreamingAgentAndWaitOptions.yml",
       "output": {
         ".html": {
@@ -3365,6 +3477,34 @@
       "IsMRef": true,
       "Title": "Seclai.Models.VariantOptionResponse",
       "Summary": "<p sourcefile=\"build/api/Seclai.Models.VariantOptionResponse.yml\" sourcestartlinenumber=\"1\">Response model for a variant option</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.VersionTagNameListResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.VersionTagNameListResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.VersionTagNameListResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.VersionTagNameListResponse.yml\" sourcestartlinenumber=\"1\">A page of the version tag names used on the account's agents, by name.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "build/api/Seclai.Models.VersionTagNameResponse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Seclai.Models.VersionTagNameResponse.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Seclai.Models.VersionTagNameResponse",
+      "Summary": "<p sourcefile=\"build/api/Seclai.Models.VersionTagNameResponse.yml\" sourcestartlinenumber=\"1\">A version tag name used on one of the account's agents.</p>\n"
     },
     {
       "type": "ManagedReference",

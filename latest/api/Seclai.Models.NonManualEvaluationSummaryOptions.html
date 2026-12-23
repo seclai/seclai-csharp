@@ -198,7 +198,7 @@
 
   <a id="Seclai_Models_NonManualEvaluationSummaryOptions_StartDate_" data-uid="Seclai.Models.NonManualEvaluationSummaryOptions.StartDate*"></a>
   <h4 id="Seclai_Models_NonManualEvaluationSummaryOptions_StartDate" data-uid="Seclai.Models.NonManualEvaluationSummaryOptions.StartDate">StartDate</h4>
-  <div class="markdown level1 summary"><p>Start of the period, as an ISO 8601 date. Overrides <a class="xref" href="Seclai.Models.NonManualEvaluationSummaryOptions.html#Seclai_Models_NonManualEvaluationSummaryOptions_Days">Days</a>; without <a class="xref" href="Seclai.Models.NonManualEvaluationSummaryOptions.html#Seclai_Models_NonManualEvaluationSummaryOptions_EndDate">EndDate</a> the period runs to today.</p>
+  <div class="markdown level1 summary"><p>Start of the period, as an ISO 8601 date. Overrides <a class="xref" href="Seclai.Models.NonManualEvaluationSummaryOptions.html#Seclai_Models_NonManualEvaluationSummaryOptions_Days">Days</a>; without <a class="xref" href="Seclai.Models.NonManualEvaluationSummaryOptions.html#Seclai_Models_NonManualEvaluationSummaryOptions_EndDate">EndDate</a> the period runs to today. From API version <code>2026-12-04</code> a start after the end, or after today (UTC) without <a class="xref" href="Seclai.Models.NonManualEvaluationSummaryOptions.html#Seclai_Models_NonManualEvaluationSummaryOptions_EndDate">EndDate</a>, is refused with a 400; older versions return an all-zero summary.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

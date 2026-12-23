@@ -316,7 +316,7 @@ var typed = await client.Typed.SearchAsync("q");  // SearchResponse</code></pre>
 
   <a id="Seclai_SeclaiClient_AcceptGovernanceAiPlanAsync_" data-uid="Seclai.SeclaiClient.AcceptGovernanceAiPlanAsync*"></a>
   <h4 id="Seclai_SeclaiClient_AcceptGovernanceAiPlanAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.AcceptGovernanceAiPlanAsync(System.String,System.Threading.CancellationToken)">AcceptGovernanceAiPlanAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Accepts a governance AI plan.</p>
+  <div class="markdown level1 summary"><p>Accepts a governance AI plan. The key's user must be an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -921,13 +921,14 @@ can be cancelled; one that has ended (<code>completed</code>, <code>failed</code
 The run ends with status <code>cancelled</code> from API version <code>2026-11-08</code>
 (<a class="xref" href="Seclai.SeclaiApiVersion.html#Seclai_SeclaiApiVersion_V2026_11_08">V2026_11_08</a>) and <code>failed</code> before it. A run started by another
 agent's <code>call_agent</code> step that is still waiting for it cancels the outermost such calling run instead,
-with every run below it that has not reported its result.</p>
+with every run below it that has not reported its result. A key whose user is neither an owner nor an
+administrator of the account can cancel only the runs that user started; another is refused with a 403.</p>
 </div>
 
 
   <a id="Seclai_SeclaiClient_CancelExperimentAsync_" data-uid="Seclai.SeclaiClient.CancelExperimentAsync*"></a>
   <h4 id="Seclai_SeclaiClient_CancelExperimentAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.CancelExperimentAsync(System.String,System.Threading.CancellationToken)">CancelExperimentAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Cancels a running model playground experiment.</p>
+  <div class="markdown level1 summary"><p>Cancels a running model playground experiment. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -1682,7 +1683,7 @@ unchanged; this method is how a stored value is removed. Every other setting is 
 
   <a id="Seclai_SeclaiClient_CreateExperimentAsync_" data-uid="Seclai.SeclaiClient.CreateExperimentAsync*"></a>
   <h4 id="Seclai_SeclaiClient_CreateExperimentAsync_Seclai_Models_PlaygroundCreateRequest_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.CreateExperimentAsync(Seclai.Models.PlaygroundCreateRequest,System.Threading.CancellationToken)">CreateExperimentAsync(PlaygroundCreateRequest, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Creates a model playground experiment.</p>
+  <div class="markdown level1 summary"><p>Creates a model playground experiment. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -1726,6 +1727,10 @@ unchanged; this method is how a stored value is removed. Every other setting is 
       </tr>
     </tbody>
   </table>
+  <h5 id="Seclai_SeclaiClient_CreateExperimentAsync_Seclai_Models_PlaygroundCreateRequest_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The API answers 429 with error code <code>experiment_limit_reached</code> while 10 experiments (3 on a trial) are
+pending or running across the account and the organizations it pays for.</p>
+</div>
 
 
   <a id="Seclai_SeclaiClient_CreateKnowledgeBaseAsync_" data-uid="Seclai.SeclaiClient.CreateKnowledgeBaseAsync*"></a>
@@ -2039,7 +2044,7 @@ unchanged; this method is how a stored value is removed. Every other setting is 
 
   <a id="Seclai_SeclaiClient_DeclineGovernanceAiPlanAsync_" data-uid="Seclai.SeclaiClient.DeclineGovernanceAiPlanAsync*"></a>
   <h4 id="Seclai_SeclaiClient_DeclineGovernanceAiPlanAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.DeclineGovernanceAiPlanAsync(System.String,System.Threading.CancellationToken)">DeclineGovernanceAiPlanAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Declines a governance AI plan.</p>
+  <div class="markdown level1 summary"><p>Declines a governance AI plan. The key's user must be an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -2430,7 +2435,7 @@ public Task&lt;AgentRunResponse&gt; DeleteAgentRunAsync(string runId, Cancellati
   <a id="Seclai_SeclaiClient_DeleteExperimentAsync_" data-uid="Seclai.SeclaiClient.DeleteExperimentAsync*"></a>
   <h4 id="Seclai_SeclaiClient_DeleteExperimentAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.DeleteExperimentAsync(System.String,System.Threading.CancellationToken)">DeleteExperimentAsync(string, CancellationToken)</h4>
   <div class="markdown level1 summary"><p>Soft-deletes a model playground experiment, removing it from list/detail views
-while preserving audit history.</p>
+while preserving audit history. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -3930,7 +3935,7 @@ A run-time upload batch that does not satisfy every declared selector is rejecte
 
   <a id="Seclai_SeclaiClient_GetAgentDefinitionAsync_" data-uid="Seclai.SeclaiClient.GetAgentDefinitionAsync*"></a>
   <h4 id="Seclai_SeclaiClient_GetAgentDefinitionAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.GetAgentDefinitionAsync(System.String,System.Threading.CancellationToken)">GetAgentDefinitionAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Retrieves the definition (step configuration) for an agent.</p>
+  <div class="markdown level1 summary"><p>Retrieves the latest definition (step configuration) for an agent. To read another version, use <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_GetAgentDefinitionVersionAsync_System_String_System_String_System_Threading_CancellationToken_">GetAgentDefinitionVersionAsync(string, string, CancellationToken)</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -3956,6 +3961,62 @@ A run-time upload batch that does not satisfy every declared selector is rejecte
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
         <td><span class="parametername">cancellationToken</span></td>
         <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.AgentDefinitionResponse.html">AgentDefinitionResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_SeclaiClient_GetAgentDefinitionVersionAsync_" data-uid="Seclai.SeclaiClient.GetAgentDefinitionVersionAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_GetAgentDefinitionVersionAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.GetAgentDefinitionVersionAsync(System.String,System.String,System.Threading.CancellationToken)">GetAgentDefinitionVersionAsync(string, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Retrieves the definition of one version of an agent.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;AgentDefinitionResponse&gt; GetAgentDefinitionVersionAsync(string agentId, string versionId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">agentId</span></td>
+        <td><p>Agent identifier.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">versionId</span></td>
+        <td><p>A version ID, a version tag, <code>live</code> or <code>latest</code>. Anything but <code>live</code> requires a plan with agent versioning.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
       </tr>
     </tbody>
   </table>
@@ -6433,6 +6494,135 @@ resources it needs.</p>
       </tr>
     </tbody>
   </table>
+
+
+  <a id="Seclai_SeclaiClient_ListAgentVersionHistoryAsync_" data-uid="Seclai.SeclaiClient.ListAgentVersionHistoryAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_ListAgentVersionHistoryAsync_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.ListAgentVersionHistoryAsync(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)">ListAgentVersionHistoryAsync(string, int?, int?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Lists the recorded moves of an agent's live version (promotions) and of its version tags, newest first. Requires a plan with agent versioning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;AgentVersionLedgerResponse&gt; ListAgentVersionHistoryAsync(string agentId, int? page = null, int? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">agentId</span></td>
+        <td><p>Agent identifier.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>1-indexed page number.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>Records per page, 1-100 (server default 20).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.AgentVersionLedgerResponse.html">AgentVersionLedgerResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_SeclaiClient_ListAgentVersionsAsync_" data-uid="Seclai.SeclaiClient.ListAgentVersionsAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_ListAgentVersionsAsync_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.ListAgentVersionsAsync(System.String,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)">ListAgentVersionsAsync(string, int?, int?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Lists an agent's versions, newest first, saying which is live and which is latest.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;AgentVersionListResponse&gt; ListAgentVersionsAsync(string agentId, int? page = null, int? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">agentId</span></td>
+        <td><p>Agent identifier.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>1-indexed page number.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>Versions per page, 1-100 (server default 20).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.AgentVersionListResponse.html">AgentVersionListResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Seclai_SeclaiClient_ListAgentVersionsAsync_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>A version holds the agent's definition, the trigger settings a run reads and the model upgrade and rollback
+settings; saving a change to any of them makes a new version. The live one runs when no version is named; the
+latest is what an update is based on. Requires a plan with agent versioning; without one the API answers 403.</p>
+</div>
 
 
   <a id="Seclai_SeclaiClient_ListAgentsAsync_" data-uid="Seclai.SeclaiClient.ListAgentsAsync*"></a>
@@ -8974,6 +9164,62 @@ returns one page, 20 items unless <code>limit</code> is passed.</p>
   </table>
 
 
+  <a id="Seclai_SeclaiClient_ListVersionTagNamesAsync_" data-uid="Seclai.SeclaiClient.ListVersionTagNamesAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_ListVersionTagNamesAsync_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.ListVersionTagNamesAsync(System.Nullable{System.Int32},System.Nullable{System.Int32},System.Threading.CancellationToken)">ListVersionTagNamesAsync(int?, int?, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Lists each distinct version tag name used on the account's agents, by name. <code>live</code> and <code>latest</code>, which every agent has, are not listed. Requires a plan with agent versioning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;VersionTagNameListResponse&gt; ListVersionTagNamesAsync(int? page = null, int? limit = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">page</span></td>
+        <td><p>1-indexed page number.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td><span class="parametername">limit</span></td>
+        <td><p>Names per page, 1-100 (server default 50).</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.VersionTagNameListResponse.html">VersionTagNameListResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
   <a id="Seclai_SeclaiClient_MarkAgentAiSuggestionAsync_" data-uid="Seclai.SeclaiClient.MarkAgentAiSuggestionAsync*"></a>
   <h4 id="Seclai_SeclaiClient_MarkAgentAiSuggestionAsync_System_String_System_String_Seclai_Models_MarkAiSuggestionRequest_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.MarkAgentAiSuggestionAsync(System.String,System.String,Seclai.Models.MarkAiSuggestionRequest,System.Threading.CancellationToken)">MarkAgentAiSuggestionAsync(string, string, MarkAiSuggestionRequest, CancellationToken)</h4>
   <div class="markdown level1 summary"><p>Marks an AI assistant suggestion as accepted or rejected.</p>
@@ -9034,7 +9280,7 @@ returns one page, 20 items unless <code>limit</code> is passed.</p>
 
   <a id="Seclai_SeclaiClient_MarkAllModelAlertsReadAsync_" data-uid="Seclai.SeclaiClient.MarkAllModelAlertsReadAsync*"></a>
   <h4 id="Seclai_SeclaiClient_MarkAllModelAlertsReadAsync_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.MarkAllModelAlertsReadAsync(System.Threading.CancellationToken)">MarkAllModelAlertsReadAsync(CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Marks all model alerts as read.</p>
+  <div class="markdown level1 summary"><p>Marks all model alerts as read. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -9077,7 +9323,7 @@ returns one page, 20 items unless <code>limit</code> is passed.</p>
 
   <a id="Seclai_SeclaiClient_MarkModelAlertReadAsync_" data-uid="Seclai.SeclaiClient.MarkModelAlertReadAsync*"></a>
   <h4 id="Seclai_SeclaiClient_MarkModelAlertReadAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.MarkModelAlertReadAsync(System.String,System.Threading.CancellationToken)">MarkModelAlertReadAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Marks a single model alert as read.</p>
+  <div class="markdown level1 summary"><p>Marks a single model alert as read. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -9240,9 +9486,69 @@ raw body in <a class="xref" href="Seclai.Exceptions.ApiException.html#Seclai_Exc
   </table>
 
 
+  <a id="Seclai_SeclaiClient_PromoteAgentVersionAsync_" data-uid="Seclai.SeclaiClient.PromoteAgentVersionAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_PromoteAgentVersionAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.PromoteAgentVersionAsync(System.String,System.String,System.Threading.CancellationToken)">PromoteAgentVersionAsync(string, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Makes a version live, so every run that names no version runs it. Requires a plan with agent versioning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;AgentVersionPromoteResponse&gt; PromoteAgentVersionAsync(string agentId, string versionId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">agentId</span></td>
+        <td><p>Agent identifier.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">versionId</span></td>
+        <td><p>The version ID, from <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_ListAgentVersionsAsync_System_String_System_Nullable_System_Int32__System_Nullable_System_Int32__System_Threading_CancellationToken_">ListAgentVersionsAsync(string, int?, int?, CancellationToken)</a>. A tag is not accepted.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.AgentVersionPromoteResponse.html">AgentVersionPromoteResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Seclai_SeclaiClient_PromoteAgentVersionAsync_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Runs already in flight keep their version. A promotion is not refused for what the version references;
+<a class="xref" href="Seclai.Models.AgentVersionPromoteResponse.html#Seclai_Models_AgentVersionPromoteResponse_Warnings">Warnings</a> lists what it leaves uncovered or broken.</p>
+</div>
+
+
   <a id="Seclai_SeclaiClient_RemoveAgentEmailOptOutAsync_" data-uid="Seclai.SeclaiClient.RemoveAgentEmailOptOutAsync*"></a>
   <h4 id="Seclai_SeclaiClient_RemoveAgentEmailOptOutAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.RemoveAgentEmailOptOutAsync(System.String,System.Threading.CancellationToken)">RemoveAgentEmailOptOutAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Revokes an opt-out, opting the recipient back in to agent emails.</p>
+  <div class="markdown level1 summary"><p>Revokes an opt-out, opting the recipient back in to agent emails. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -9286,6 +9592,66 @@ raw body in <a class="xref" href="Seclai.Exceptions.ApiException.html#Seclai_Exc
       </tr>
     </tbody>
   </table>
+
+
+  <a id="Seclai_SeclaiClient_RemoveAgentVersionTagAsync_" data-uid="Seclai.SeclaiClient.RemoveAgentVersionTagAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_RemoveAgentVersionTagAsync_System_String_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.RemoveAgentVersionTagAsync(System.String,System.String,System.Threading.CancellationToken)">RemoveAgentVersionTagAsync(string, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Removes a version tag from an agent. Requires a plan with agent versioning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;AgentVersionTagResponse&gt; RemoveAgentVersionTagAsync(string agentId, string tag, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">agentId</span></td>
+        <td><p>Agent identifier.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">tag</span></td>
+        <td><p>The tag to remove.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.AgentVersionTagResponse.html">AgentVersionTagResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Seclai_SeclaiClient_RemoveAgentVersionTagAsync_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>A run naming the tag is then refused as not found, as is each call of a <code>call_agent</code> step naming it;
+<a class="xref" href="Seclai.Models.AgentVersionTagResponse.html#Seclai_Models_AgentVersionTagResponse_Warnings">Warnings</a> lists those agents.</p>
+</div>
 
 
   <a id="Seclai_SeclaiClient_RemoveEmailDomainAsync_" data-uid="Seclai.SeclaiClient.RemoveEmailDomainAsync*"></a>
@@ -10355,6 +10721,71 @@ attachment the new declaration leaves out.</p>
   </table>
 
 
+  <a id="Seclai_SeclaiClient_SetAgentVersionTagAsync_" data-uid="Seclai.SeclaiClient.SetAgentVersionTagAsync*"></a>
+  <h4 id="Seclai_SeclaiClient_SetAgentVersionTagAsync_System_String_System_String_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.SetAgentVersionTagAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">SetAgentVersionTagAsync(string, string, string, CancellationToken)</h4>
+  <div class="markdown level1 summary"><p>Puts a tag on a version, moving it there if it is on another version of the agent. Requires a plan with agent versioning.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;AgentVersionTagResponse&gt; SetAgentVersionTagAsync(string agentId, string tag, string versionId, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">agentId</span></td>
+        <td><p>Agent identifier.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">tag</span></td>
+        <td><p>1-64 letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, starting with a letter or digit; stored in lowercase. Any other name, <code>live</code>, <code>latest</code> and version IDs are refused with a 422.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">versionId</span></td>
+        <td><p>The version ID to put the tag on.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td><p>Cancellation token.</p>
+</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Seclai.Models.AgentVersionTagResponse.html">AgentVersionTagResponse</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Seclai_SeclaiClient_SetAgentVersionTagAsync_System_String_System_String_System_String_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Callers that run by the tag then run this version; runs already in flight keep theirs, and live does not move.</p>
+</div>
+
+
   <a id="Seclai_SeclaiClient_SetAutoBlockModeAsync_" data-uid="Seclai.SeclaiClient.SetAutoBlockModeAsync*"></a>
   <h4 id="Seclai_SeclaiClient_SetAutoBlockModeAsync_Seclai_Models_SetAutoBlockModeRequest_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.SetAutoBlockModeAsync(Seclai.Models.SetAutoBlockModeRequest,System.Threading.CancellationToken)">SetAutoBlockModeAsync(SetAutoBlockModeRequest, CancellationToken)</h4>
   <div class="markdown level1 summary"><p>Sets whether a governance BLOCK on an authenticated inbound sender auto-adds them to the blocklist. Requires an account owner or admin.</p>
@@ -11257,7 +11688,7 @@ turn limit, use <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClie
 
   <a id="Seclai_SeclaiClient_UpdateAgentDefinitionAsync_" data-uid="Seclai.SeclaiClient.UpdateAgentDefinitionAsync*"></a>
   <h4 id="Seclai_SeclaiClient_UpdateAgentDefinitionAsync_System_String_Seclai_Models_UpdateAgentDefinitionRequest_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiClient.UpdateAgentDefinitionAsync(System.String,Seclai.Models.UpdateAgentDefinitionRequest,System.Threading.CancellationToken)">UpdateAgentDefinitionAsync(string, UpdateAgentDefinitionRequest, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Updates the definition for an agent.</p>
+  <div class="markdown level1 summary"><p>Updates the definition for an agent, saving a new version.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -11306,6 +11737,11 @@ turn limit, use <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClie
       </tr>
     </tbody>
   </table>
+  <h5 id="Seclai_SeclaiClient_UpdateAgentDefinitionAsync_System_String_Seclai_Models_UpdateAgentDefinitionRequest_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Pass <a class="xref" href="Seclai.Models.AgentDefinitionResponse.html#Seclai_Models_AgentDefinitionResponse_LatestChangeId">LatestChangeId</a> from the last read as
+<a class="xref" href="Seclai.Models.UpdateAgentDefinitionRequest.html#Seclai_Models_UpdateAgentDefinitionRequest_ExpectedChangeId">ExpectedChangeId</a>; the API answers 409 when a newer version was saved
+since. The saved version becomes live unless <a class="xref" href="Seclai.Models.UpdateAgentDefinitionRequest.html#Seclai_Models_UpdateAgentDefinitionRequest_AutoPromote">AutoPromote</a> is false.</p>
+</div>
 
 
   <a id="Seclai_SeclaiClient_UpdateAlertConfigAsync_" data-uid="Seclai.SeclaiClient.UpdateAlertConfigAsync*"></a>

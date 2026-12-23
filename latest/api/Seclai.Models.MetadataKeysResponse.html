@@ -173,6 +173,33 @@ public string AgentId { get; set; }</code></pre>
   </table>
 
 
+  <a id="Seclai_Models_MetadataKeysResponse_ChangeId_" data-uid="Seclai.Models.MetadataKeysResponse.ChangeId*"></a>
+  <h4 id="Seclai_Models_MetadataKeysResponse_ChangeId" data-uid="Seclai.Models.MetadataKeysResponse.ChangeId">ChangeId</h4>
+  <div class="markdown level1 summary"><p>The version this request saved; null when it saved none, and from <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_GetMetadataKeysAsync_System_String_System_String_System_Threading_CancellationToken_">GetMetadataKeysAsync(string, string, CancellationToken)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;change_id&quot;)]
+public string? ChangeId { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
   <a id="Seclai_Models_MetadataKeysResponse_DeclarableKeys_" data-uid="Seclai.Models.MetadataKeysResponse.DeclarableKeys*"></a>
   <h4 id="Seclai_Models_MetadataKeysResponse_DeclarableKeys" data-uid="Seclai.Models.MetadataKeysResponse.DeclarableKeys">DeclarableKeys</h4>
   <div class="markdown level1 summary"><p>The system and source keys this trigger's type can declare.</p>
@@ -194,6 +221,33 @@ public List&lt;DeclarableMetadataKey&gt; DeclarableKeys { get; set; }</code></pr
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="Seclai.Models.DeclarableMetadataKey.html">DeclarableMetadataKey</a>&gt;</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_Models_MetadataKeysResponse_LiveChangeId_" data-uid="Seclai.Models.MetadataKeysResponse.LiveChangeId*"></a>
+  <h4 id="Seclai_Models_MetadataKeysResponse_LiveChangeId" data-uid="Seclai.Models.MetadataKeysResponse.LiveChangeId">LiveChangeId</h4>
+  <div class="markdown level1 summary"><p>The live version after <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_SetMetadataKeysAsync_System_String_System_String_Seclai_Models_SetMetadataKeysRequest_System_Threading_CancellationToken_">SetMetadataKeysAsync(string, string, SetMetadataKeysRequest, CancellationToken)</a>. Null from <a class="xref" href="Seclai.SeclaiClient.html#Seclai_SeclaiClient_GetMetadataKeysAsync_System_String_System_String_System_Threading_CancellationToken_">GetMetadataKeysAsync(string, string, CancellationToken)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;live_change_id&quot;)]
+public string? LiveChangeId { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td></td>
       </tr>
     </tbody>
@@ -248,6 +302,33 @@ public string TriggerId { get; set; }</code></pre>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_Models_MetadataKeysResponse_VersionWarnings_" data-uid="Seclai.Models.MetadataKeysResponse.VersionWarnings*"></a>
+  <h4 id="Seclai_Models_MetadataKeysResponse_VersionWarnings" data-uid="Seclai.Models.MetadataKeysResponse.VersionWarnings">VersionWarnings</h4>
+  <div class="markdown level1 summary"><p>Set when the save turned the latest version into an older one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;version_warnings&quot;)]
+public List&lt;string&gt; VersionWarnings { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
         <td></td>
       </tr>
     </tbody>

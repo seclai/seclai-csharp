@@ -180,7 +180,7 @@ issued is identical by construction and the two surfaces cannot drift apart.</p>
 
   <a id="Seclai_SeclaiTypedClient_CancelExperimentAsync_" data-uid="Seclai.SeclaiTypedClient.CancelExperimentAsync*"></a>
   <h4 id="Seclai_SeclaiTypedClient_CancelExperimentAsync_System_String_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiTypedClient.CancelExperimentAsync(System.String,System.Threading.CancellationToken)">CancelExperimentAsync(string, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Cancels a running model playground experiment.</p>
+  <div class="markdown level1 summary"><p>Cancels a running model playground experiment. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -329,7 +329,7 @@ issued is identical by construction and the two surfaces cannot drift apart.</p>
 
   <a id="Seclai_SeclaiTypedClient_CreateExperimentAsync_" data-uid="Seclai.SeclaiTypedClient.CreateExperimentAsync*"></a>
   <h4 id="Seclai_SeclaiTypedClient_CreateExperimentAsync_Seclai_Models_PlaygroundCreateRequest_System_Threading_CancellationToken_" data-uid="Seclai.SeclaiTypedClient.CreateExperimentAsync(Seclai.Models.PlaygroundCreateRequest,System.Threading.CancellationToken)">CreateExperimentAsync(PlaygroundCreateRequest, CancellationToken)</h4>
-  <div class="markdown level1 summary"><p>Creates a model playground experiment.</p>
+  <div class="markdown level1 summary"><p>Creates a model playground experiment. A key bound to a user must belong to an account owner or admin.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -373,6 +373,10 @@ issued is identical by construction and the two surfaces cannot drift apart.</p>
       </tr>
     </tbody>
   </table>
+  <h5 id="Seclai_SeclaiTypedClient_CreateExperimentAsync_Seclai_Models_PlaygroundCreateRequest_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The API answers 429 with error code <code>experiment_limit_reached</code> while 10 experiments (3 on a trial) are
+pending or running across the account and the organizations it pays for.</p>
+</div>
 
 
   <a id="Seclai_SeclaiTypedClient_GetAgentsUsingMemoryBankAsync_" data-uid="Seclai.SeclaiTypedClient.GetAgentsUsingMemoryBankAsync*"></a>

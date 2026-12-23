@@ -179,6 +179,33 @@ public bool? ApplyImportRunLimits { get; set; }</code></pre>
   </table>
 
 
+  <a id="Seclai_Models_UpdateAgentRequest_AutoPromote_" data-uid="Seclai.Models.UpdateAgentRequest.AutoPromote*"></a>
+  <h4 id="Seclai_Models_UpdateAgentRequest_AutoPromote" data-uid="Seclai.Models.UpdateAgentRequest.AutoPromote">AutoPromote</h4>
+  <div class="markdown level1 summary"><p>Whether the saved version becomes live at once. Null omits the field (server default true). False saves it as the latest version without changing what runs; it requires a plan with agent versioning and an <a class="xref" href="Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_ExpectedChangeId">ExpectedChangeId</a>. Only the workflow in <a class="xref" href="Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_AgentDefinition">AgentDefinition</a> and the <code>PromptModelAuto…</code> settings are versioned: other fields, such as the name and the run limits, take effect at once whatever this says.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;auto_promote&quot;)]
+public bool? AutoPromote { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
   <a id="Seclai_Models_UpdateAgentRequest_DefaultEvaluationTier_" data-uid="Seclai.Models.UpdateAgentRequest.DefaultEvaluationTier*"></a>
   <h4 id="Seclai_Models_UpdateAgentRequest_DefaultEvaluationTier" data-uid="Seclai.Models.UpdateAgentRequest.DefaultEvaluationTier">DefaultEvaluationTier</h4>
   <div class="markdown level1 summary"><p>Default evaluation tier: <code>fast</code>, <code>balanced</code>, or <code>thorough</code>. Leave null to keep it; to clear it (system default), leave this null and set <a class="xref" href="Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_SetDefaultEvaluationTier">SetDefaultEvaluationTier</a>.</p>
@@ -271,6 +298,33 @@ earlier versions store it as <code>sample_and_flag</code>.</p>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;evaluation_mode&quot;)]
 public string? EvaluationMode { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_Models_UpdateAgentRequest_ExpectedChangeId_" data-uid="Seclai.Models.UpdateAgentRequest.ExpectedChangeId*"></a>
+  <h4 id="Seclai_Models_UpdateAgentRequest_ExpectedChangeId" data-uid="Seclai.Models.UpdateAgentRequest.ExpectedChangeId">ExpectedChangeId</h4>
+  <div class="markdown level1 summary"><p>The latest version this change is based on, for optimistic locking. Left null, the change is made to the live version and made live. Not needed when the request changes nothing a version holds; see <a class="xref" href="Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_AutoPromote">AutoPromote</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;expected_change_id&quot;)]
+public string? ExpectedChangeId { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -533,8 +587,7 @@ public bool? PromptModelAutoRollbackEnabled { get; set; }</code></pre>
   <a id="Seclai_Models_UpdateAgentRequest_PromptModelAutoRollbackTriggers_" data-uid="Seclai.Models.UpdateAgentRequest.PromptModelAutoRollbackTriggers*"></a>
   <h4 id="Seclai_Models_UpdateAgentRequest_PromptModelAutoRollbackTriggers" data-uid="Seclai.Models.UpdateAgentRequest.PromptModelAutoRollbackTriggers">PromptModelAutoRollbackTriggers</h4>
   <div class="markdown level1 summary"><p>Failure signals that trigger rollback: <code>governance_flag</code>, <code>governance_block</code>, <code>agent_run_failed</code>.
-<code>agent_eval_fail</code> is accepted and never fires; when it is in the list, a run with a failed evaluation is
-never picked as the rollback target. Leave null to keep it; to revert to the system defaults, leave this null
+<code>agent_eval_fail</code> is accepted and never fires. Leave null to keep it; to revert to the system defaults, leave this null
 and set <a class="xref" href="Seclai.Models.UpdateAgentRequest.html#Seclai_Models_UpdateAgentRequest_SetPromptModelAutoRollbackTriggers">SetPromptModelAutoRollbackTriggers</a>.</p>
 </div>
   <div class="markdown level1 conceptual"></div>

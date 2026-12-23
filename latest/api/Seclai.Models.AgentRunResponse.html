@@ -661,6 +661,114 @@ public string? TracePurgedAt { get; set; }</code></pre>
   </table>
 
 
+  <a id="Seclai_Models_AgentRunResponse_VersionId_" data-uid="Seclai.Models.AgentRunResponse.VersionId*"></a>
+  <h4 id="Seclai_Models_AgentRunResponse_VersionId" data-uid="Seclai.Models.AgentRunResponse.VersionId">VersionId</h4>
+  <div class="markdown level1 summary"><p>The agent version this run used.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;version_id&quot;)]
+public string? VersionId { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_Models_AgentRunResponse_VersionNamed_" data-uid="Seclai.Models.AgentRunResponse.VersionNamed*"></a>
+  <h4 id="Seclai_Models_AgentRunResponse_VersionNamed" data-uid="Seclai.Models.AgentRunResponse.VersionNamed">VersionNamed</h4>
+  <div class="markdown level1 summary"><p>Whether the caller named the version (<code>VersionId</code> on the run request, other than <code>live</code>).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;version_named&quot;)]
+public bool VersionNamed { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_Models_AgentRunResponse_VersionTag_" data-uid="Seclai.Models.AgentRunResponse.VersionTag*"></a>
+  <h4 id="Seclai_Models_AgentRunResponse_VersionTag" data-uid="Seclai.Models.AgentRunResponse.VersionTag">VersionTag</h4>
+  <div class="markdown level1 summary"><p>The version tag, or <code>latest</code>, the run was started by; null when it named a version ID, <code>live</code> or nothing.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;version_tag&quot;)]
+public string? VersionTag { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <a id="Seclai_Models_AgentRunResponse_VersionWasLive_" data-uid="Seclai.Models.AgentRunResponse.VersionWasLive*"></a>
+  <h4 id="Seclai_Models_AgentRunResponse_VersionWasLive" data-uid="Seclai.Models.AgentRunResponse.VersionWasLive">VersionWasLive</h4>
+  <div class="markdown level1 summary"><p>Whether the version was live when the run started.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[JsonPropertyName(&quot;version_was_live&quot;)]
+public bool? VersionWasLive { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+
   <a id="Seclai_Models_AgentRunResponse_WaitMs_" data-uid="Seclai.Models.AgentRunResponse.WaitMs*"></a>
   <h4 id="Seclai_Models_AgentRunResponse_WaitMs" data-uid="Seclai.Models.AgentRunResponse.WaitMs">WaitMs</h4>
   <div class="markdown level1 summary"><p>Cumulative milliseconds the run was parked on standard-mode wait steps. Subtracted from active duration in run-detail and duration-stats responses, exactly like hitl_wait_ms. Priority waits block inline and are not counted here.</p>
