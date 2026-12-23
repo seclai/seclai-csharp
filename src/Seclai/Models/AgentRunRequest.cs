@@ -40,4 +40,8 @@ public sealed class AgentRunRequest
     /// </summary>
     [JsonPropertyName("replay_of_run_id")]
     public string? ReplayOfRunId { get; set; }
+
+    /// <summary>A version of this agent to run instead of the live one: a version ID, a version tag (runs the version the tag is on when the run starts), <c>latest</c>, or <c>live</c> (the same as leaving it null). Anything but <c>live</c> requires a plan with agent versioning.</summary>
+    [JsonPropertyName("version_id")]
+    public string? VersionId { get; set; }
 }

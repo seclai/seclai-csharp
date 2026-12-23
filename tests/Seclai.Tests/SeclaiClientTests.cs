@@ -3823,9 +3823,10 @@ public sealed class SeclaiClientTests
                 SeclaiApiVersion.V2026_10_13, SeclaiApiVersion.V2026_10_16, SeclaiApiVersion.V2026_10_18, SeclaiApiVersion.V2026_10_19,
                 SeclaiApiVersion.V2026_10_21, SeclaiApiVersion.V2026_10_28, SeclaiApiVersion.V2026_11_02, SeclaiApiVersion.V2026_11_04,
                 SeclaiApiVersion.V2026_11_08, SeclaiApiVersion.V2026_11_09, SeclaiApiVersion.V2026_11_14, SeclaiApiVersion.V2026_11_19,
+                SeclaiApiVersion.V2026_12_04, SeclaiApiVersion.V2026_12_05,
             },
             SeclaiApiVersion.Known);
-        Assert.Equal(SeclaiApiVersion.V2026_11_19, SeclaiApiVersion.Latest);
+        Assert.Equal(SeclaiApiVersion.V2026_12_05, SeclaiApiVersion.Latest);
     }
 
     [Fact]
@@ -5789,6 +5790,231 @@ public sealed class SeclaiClientTests
         if (end < 0) end = multipart.Length;
 
         return multipart.Substring(start, end - start).TrimEnd('\r', '\n');
+    }
+
+    // ── 2026-12-22 sync: agent versions ──
+
+    private const string PageJson = "\"pagination\":{\"has_next\":true,\"has_prev\":false,\"limit\":2,\"page\":1,\"pages\":3,\"total\":5}";
+
+    /// <summary>Records the one request <paramref name="call"/> sends as "VERB path?query body".</summary>
+    private static async Task<(string Sent, T Result)> Record<T>(string response, Func<SeclaiClient, Task<T>> call)
+    {
+        var sent = new List<string>();
+        var handler = new FakeHttpMessageHandler(req =>
+        {
+            var body = req.Content?.ReadAsStringAsync().GetAwaiter().GetResult();
+            sent.Add($"{req.Method} {req.RequestUri!.PathAndQuery}{(body is null ? "" : " " + body)}");
+            return JsonResponse(response);
+        });
+        var result = await call(MakeClient(handler));
+        return (Assert.Single(sent), result);
+    }
+
+    [Fact]
+    public async Task ListAgentVersions_SendsPagingOnlyWhenSetAndDecodes()
+    {
+        var json = "{\"data\":[{\"id\":\"v2\",\"is_latest\":true,\"is_live\":false,\"parent_id\":\"v1\",\"saved_at\":\"2026-12-20T00:00:00Z\","
+            + "\"saved_by_name\":null,\"saved_by_system\":\"auto_rollback\",\"saved_by_user_id\":null,\"tags\":[\"staging\"]}],"
+            + "\"live_promotion\":{\"api_key_id\":\"k1\",\"from_version_id\":null,\"promoted_at\":\"2026-12-19T00:00:00Z\",\"source\":\"user\","
+            + "\"to_version_id\":\"v1\",\"user_id\":\"u1\",\"warnings\":[{\"message\":\"m\",\"count\":2}]}," + PageJson + "}";
+        var (sent, res) = await Record(json, c => c.ListAgentVersionsAsync("a 1"));
+        Assert.Equal("GET /agents/a%201/versions", sent);
+        var v = Assert.Single(res.Data);
+        Assert.Equal(("v2", true, false, "v1", "2026-12-20T00:00:00Z"), (v.Id, v.IsLatest, v.IsLive, v.ParentId, v.SavedAt));
+        Assert.Equal((null, "auto_rollback", null), (v.SavedByName, v.SavedBySystem, v.SavedByUserId));
+        Assert.Equal("staging", Assert.Single(v.Tags));
+        var p = res.LivePromotion!;
+        Assert.Equal(("k1", null, "2026-12-19T00:00:00Z", "user", "v1", "u1"), (p.ApiKeyId, p.FromVersionId, p.PromotedAt, p.Source, p.ToVersionId, p.UserId));
+        Assert.Equal(2, Assert.Single(p.Warnings)["count"].GetInt32());
+        Assert.True(res.Pagination.HasNext);
+        Assert.Equal(5, res.Pagination.Total);
+
+        (sent, _) = await Record("{\"data\":[]," + PageJson + "}", c => c.ListAgentVersionsAsync("a1", page: 2, limit: 5));
+        Assert.Equal("GET /agents/a1/versions?page=2&limit=5", sent);
+    }
+
+    [Fact]
+    public async Task ListAgentVersionHistory_SendsPagingOnlyWhenSetAndDecodes()
+    {
+        var json = "{\"data\":[{\"api_key_id\":null,\"from_version_id\":\"v1\",\"id\":\"h1\",\"moved_at\":\"2026-12-20T00:00:00Z\",\"source\":\"user\","
+            + "\"tag\":\"staging\",\"to_version_id\":null,\"user_id\":\"u1\",\"user_name\":\"Ada\",\"warnings\":[{\"message\":\"m\"}]}]," + PageJson + "}";
+        var (sent, res) = await Record(json, c => c.ListAgentVersionHistoryAsync("a1"));
+        Assert.Equal("GET /agents/a1/version-history", sent);
+        var h = Assert.Single(res.Data);
+        Assert.Equal((null, "v1", "h1", "2026-12-20T00:00:00Z", "user"), (h.ApiKeyId, h.FromVersionId, h.Id, h.MovedAt, h.Source));
+        Assert.Equal(("staging", null, "u1", "Ada"), (h.Tag, h.ToVersionId, h.UserId, h.UserName));
+        Assert.Equal("m", Assert.Single(h.Warnings)["message"].GetString());
+        Assert.Equal(3, res.Pagination.Pages);
+
+        (sent, _) = await Record("{\"data\":[]," + PageJson + "}", c => c.ListAgentVersionHistoryAsync("a1", page: 2, limit: 5));
+        Assert.Equal("GET /agents/a1/version-history?page=2&limit=5", sent);
+    }
+
+    [Fact]
+    public async Task ListVersionTagNames_SendsPagingOnlyWhenSetAndDecodes()
+    {
+        var json = "{\"data\":[{\"name\":\"prod\"}]," + PageJson + "}";
+        var (sent, res) = await Record(json, c => c.ListVersionTagNamesAsync());
+        Assert.Equal("GET /agents/version-tags", sent);
+        Assert.Equal("prod", Assert.Single(res.Data).Name);
+        Assert.Equal(2, res.Pagination.Limit);
+        (sent, _) = await Record(json, c => c.ListVersionTagNamesAsync(page: 2, limit: 5));
+        Assert.Equal("GET /agents/version-tags?page=2&limit=5", sent);
+    }
+
+    [Fact]
+    public async Task PromoteAndTagAgentVersion_SendAndDecode()
+    {
+        var (sent, promoted) = await Record("{\"latest_version_id\":\"v3\",\"live_version_id\":\"v2\",\"warnings\":[{\"message\":\"m\"}]}",
+            c => c.PromoteAgentVersionAsync("a1", "v/2"));
+        Assert.Equal("POST /agents/a1/versions/v%2F2/promote", sent);
+        Assert.Equal(("v3", "v2"), (promoted.LatestVersionId, promoted.LiveVersionId));
+        Assert.Equal("m", Assert.Single(promoted.Warnings)["message"].GetString());
+
+        var (put, tagged) = await Record("{\"previous_version_id\":\"v1\",\"tag\":\"rc 1/x\",\"version_id\":\"v2\",\"warnings\":[]}",
+            c => c.SetAgentVersionTagAsync("a1", "rc 1/x", "v2"));
+        Assert.Equal("PUT /agents/a1/version-tags/rc%201%2Fx {\"version_id\":\"v2\"}", put);
+        Assert.Equal(("v1", "rc 1/x", "v2"), (tagged.PreviousVersionId, tagged.Tag, tagged.VersionId));
+
+        var (del, removed) = await Record("{\"previous_version_id\":\"v2\",\"tag\":\"rc 1/x\",\"version_id\":null,\"warnings\":[{\"agent_id\":\"a9\"}]}",
+            c => c.RemoveAgentVersionTagAsync("a1", "rc 1/x"));
+        Assert.Equal("DELETE /agents/a1/version-tags/rc%201%2Fx", del);
+        Assert.Null(removed.VersionId);
+        Assert.Equal("a9", Assert.Single(removed.Warnings)["agent_id"].GetString());
+    }
+
+    [Fact]
+    public async Task AgentVersionMethods_RejectBlankIdentifiersBeforeSending()
+    {
+        var client = MakeClient(new FakeHttpMessageHandler(new Func<HttpRequestMessage, HttpResponseMessage>(_ => throw new InvalidOperationException("sent"))));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.ListAgentVersionsAsync(" "));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.ListAgentVersionHistoryAsync(" "));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.PromoteAgentVersionAsync(" ", "v1"));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.PromoteAgentVersionAsync("a1", " "));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.SetAgentVersionTagAsync(" ", "prod", "v1"));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.SetAgentVersionTagAsync("a1", " ", "v1"));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.SetAgentVersionTagAsync("a1", "prod", " "));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.RemoveAgentVersionTagAsync(" ", "prod"));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.RemoveAgentVersionTagAsync("a1", " "));
+        foreach (var tag in new[] { "", ".", ".." })
+        {
+            Assert.Equal("tag", (await Assert.ThrowsAsync<ArgumentException>(() => client.SetAgentVersionTagAsync("a1", tag, "v1"))).ParamName);
+            Assert.Equal("tag", (await Assert.ThrowsAsync<ArgumentException>(() => client.RemoveAgentVersionTagAsync("a1", tag))).ParamName);
+        }
+        await Assert.ThrowsAsync<ArgumentException>(() => client.GetAgentDefinitionVersionAsync(" ", "v1"));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.GetAgentDefinitionVersionAsync("a1", " "));
+    }
+
+    [Fact]
+    public async Task GetAgentDefinition_NamesAVersionOnlyThroughTheVersionMethod()
+    {
+        var json = "{\"change_id\":\"v1\",\"latest_change_id\":\"v3\",\"live_change_id\":\"v2\",\"definition\":{},\"schema_version\":\"7\",\"run_settings\":{"
+            + "\"accepted_attachments\":[{\"name\":\"f\"}],\"allow_empty_input\":true,\"default_input\":\"d\",\"email_skips_parser_named_files\":true,\"input\":\"i\","
+            + "\"input_content_type\":\"text/plain\",\"metadata\":{\"k\":1},\"metadata_keys\":[{\"key\":\"k\"}],\"prompt_model_auto_rollback_enabled\":true,"
+            + "\"prompt_model_auto_rollback_triggers\":[\"governance_block\"],\"prompt_model_auto_upgrade_strategy\":\"early_adopter\",\"slack_form\":[{\"key\":\"q\"}],"
+            + "\"slack_include_invoker_email\":true,\"slack_notify_failure_after_answer\":true,\"slack_visibility\":\"private\"}}";
+        var (sent, def) = await Record(json, c => c.GetAgentDefinitionVersionAsync("a1", "rc 1"));
+        Assert.Equal("GET /agents/a1/definition?version_id=rc%201", sent);
+        Assert.Equal(("v1", "v3", "v2"), (def.ChangeId, def.LatestChangeId, def.LiveChangeId));
+        var s = def.RunSettings!;
+        Assert.Equal("f", Assert.Single(s.AcceptedAttachments!)["name"].GetString());
+        Assert.Equal("k", Assert.Single(s.MetadataKeys!)["key"].GetString());
+        Assert.Equal("q", Assert.Single(s.SlackForm!)["key"].GetString());
+        Assert.Equal(1, s.Metadata!["k"].GetInt32());
+        Assert.Equal(("d", "i", "text/plain", "early_adopter", "private"), (s.DefaultInput, s.Input, s.InputContentType, s.PromptModelAutoUpgradeStrategy, s.SlackVisibility));
+        Assert.True(s.AllowEmptyInput && s.EmailSkipsParserNamedFiles && s.PromptModelAutoRollbackEnabled && s.SlackIncludeInvokerEmail && s.SlackNotifyFailureAfterAnswer);
+        Assert.Equal("governance_block", Assert.Single(s.PromptModelAutoRollbackTriggers!));
+
+        (sent, def) = await Record("{\"change_id\":\"v3\"}", c => c.GetAgentDefinitionAsync("a1"));
+        Assert.Equal("GET /agents/a1/definition", sent);
+        Assert.Null(def.RunSettings);
+    }
+
+    [Fact]
+    public async Task VersionFilters_AreSentOnlyWhenSet()
+    {
+        const string page = "{\"data\":[]," + PageJson + "}";
+        async Task Check(string path, Func<SeclaiClient, string?, Task> call)
+        {
+            foreach (var version in new[] { "v1", null })
+            {
+                var (sent, _) = await Record(page, async c => { await call(c, version); return 0; });
+                Assert.Equal($"GET {path}{(version is null ? "" : "?version_id=v1")}", sent);
+            }
+        }
+        await Check("/agents/a1/runs", (c, v) => c.ListAgentRunsAsync("a1", new AgentRunListOptions { VersionId = v }));
+        await Check("/agents/evaluation-criteria/c1/results", (c, v) => c.ListEvaluationResultsAsync("c1", new EvaluationResultListOptions { VersionId = v }));
+        await Check("/agents/a1/evaluation-results", (c, v) => c.ListAgentEvaluationResultsAsync("a1", new AgentEvaluationResultListOptions { VersionId = v }));
+        await Check("/agents/a1/evaluation-runs", (c, v) => c.ListEvaluationRunsAsync("a1", new EvaluationRunListOptions { VersionId = v }));
+        await Check("/alerts", (c, v) => c.ListAlertsAsync(new AlertListOptions { VersionId = v }));
+        await Check("/alerts", (c, v) => c.Typed.ListAlertsAsync(new AlertListOptions { VersionId = v }));
+    }
+
+    [Fact]
+    public async Task RunVersion_IsSentByEveryRunMethodOnlyWhenSet()
+    {
+        const string done = "{\"run_id\":\"r1\",\"status\":\"completed\",\"version_id\":\"v2\",\"version_named\":true,\"version_tag\":\"prod\",\"version_was_live\":false}";
+        async Task Check(string path, Func<SeclaiClient, string?, Task<AgentRunResponse>> call)
+        {
+            var (sent, run) = await Record(done, c => call(c, "prod"));
+            Assert.Equal($"POST {path} {{\"input\":\"hi\",\"version_id\":\"prod\"}}", sent);
+            Assert.Equal(("v2", true, "prod", (bool?)false), (run.VersionId, run.VersionNamed, run.VersionTag, run.VersionWasLive));
+            (sent, _) = await Record(done, c => call(c, null));
+            Assert.Equal($"POST {path} {{\"input\":\"hi\"}}", sent);
+        }
+        static AgentRunRequest Run(string? v) => new() { Input = "hi", VersionId = v };
+        static AgentRunStreamRequest Stream(string? v) => new() { Input = "hi", VersionId = v };
+        await Check("/agents/a1/runs", (c, v) => c.RunAgentAsync("a1", Run(v)));
+        await Check("/agents/a1/runs", (c, v) => c.RunAgentAndPollAsync("a1", Run(v)));
+        await Check("/agents/a1/runs", (c, v) => c.RunAgentAndPollAsync("a1", Run(v), new RunAgentAndPollOptions()));
+        await Check("/agents/a1/runs/stream", (c, v) => c.RunStreamingAgentAndWaitAsync("a1", Stream(v)));
+        await Check("/agents/a1/runs/stream", (c, v) => c.RunStreamingAgentAndWaitWithOptionsAsync("a1", Stream(v), new RunStreamingAgentAndWaitOptions(), CancellationToken.None));
+        await Check("/agents/a1/runs/stream", async (c, v) =>
+        {
+            AgentRunResponse? last = null;
+            await foreach (var evt in c.RunStreamingAgentAsync("a1", Stream(v))) last = evt.Run;
+            return last!;
+        });
+        var (search, _) = await Record("{}", c => c.SearchAgentRunsAsync(new AgentTraceSearchRequest { Query = "q", VersionId = "v1" }));
+        Assert.Equal("POST /agents/runs/search {\"query\":\"q\",\"version_id\":\"v1\"}", search);
+        (search, _) = await Record("{}", c => c.SearchAgentRunsAsync(new AgentTraceSearchRequest { Query = "q" }));
+        Assert.Equal("POST /agents/runs/search {\"query\":\"q\"}", search);
+    }
+
+    [Fact]
+    public async Task VersionedSaves_SendAutoPromoteAndBaseOnlyWhenSetAndDecode()
+    {
+        const string saved = "{\"change_id\":\"v3\",\"live_change_id\":\"v2\",\"version_warnings\":[\"w\"]}";
+        const string draft = "\"auto_promote\":false,\"expected_change_id\":\"v2\"";
+        var keys = new List<MetadataKeyDeclaration>();
+
+        var (sent, agent) = await Record(saved, c => c.UpdateAgentAsync("a1", new UpdateAgentRequest { Name = "n", AutoPromote = false, ExpectedChangeId = "v2" }));
+        Assert.Equal("PUT /agents/a1 {\"name\":\"n\"," + draft + "}", sent);
+        Assert.Equal(("v3", "v2", "w"), (agent.ChangeId, agent.LiveChangeId, Assert.Single(agent.VersionWarnings!)));
+        (sent, agent) = await Record("{}", c => c.UpdateAgentAsync("a1", new UpdateAgentRequest { Name = "n" }));
+        Assert.Equal("PUT /agents/a1 {\"name\":\"n\"}", sent);
+        Assert.Null(agent.VersionWarnings);
+
+        var (slots, attachments) = await Record(saved, c => c.SetAcceptedAttachmentsAsync("a1", "t1", new SetAcceptedAttachmentsRequest { AutoPromote = false, ExpectedChangeId = "v2" }));
+        Assert.Equal("PUT /agents/a1/triggers/t1/accepted-attachments {\"accepted_attachments\":null," + draft + "}", slots);
+        Assert.Equal(("v3", "v2", "w"), (attachments.ChangeId, attachments.LiveChangeId, Assert.Single(attachments.VersionWarnings)));
+        (slots, _) = await Record("{}", c => c.SetAcceptedAttachmentsAsync("a1", "t1", new SetAcceptedAttachmentsRequest()));
+        Assert.Equal("PUT /agents/a1/triggers/t1/accepted-attachments {\"accepted_attachments\":null}", slots);
+
+        var (meta, declared) = await Record(saved, c => c.SetMetadataKeysAsync("a1", "t1", new SetMetadataKeysRequest(keys) { AutoPromote = false, ExpectedChangeId = "v2" }));
+        Assert.Equal("PUT /agents/a1/triggers/t1/metadata-keys {\"metadata_keys\":[]," + draft + "}", meta);
+        Assert.Equal(("v3", "v2", "w"), (declared.ChangeId, declared.LiveChangeId, Assert.Single(declared.VersionWarnings)));
+
+        var (slack, config) = await Record(saved, c => c.SetSlackTriggerConfigAsync("a1", "t1", new SetSlackTriggerConfigRequest { Visibility = "private", AutoPromote = false, ExpectedChangeId = "v2" }));
+        Assert.Equal("PUT /agents/a1/triggers/t1/slack-config {\"visibility\":\"private\"," + draft + "}", slack);
+        Assert.Equal(("v3", "v2", "w"), (config.ChangeId, config.LiveChangeId, Assert.Single(config.VersionWarnings)));
+        (slack, _) = await Record("{}", c => c.SetSlackTriggerConfigAsync("a1", "t1", new SetSlackTriggerConfigRequest { Visibility = "private" }));
+        Assert.Equal("PUT /agents/a1/triggers/t1/slack-config {\"visibility\":\"private\"}", slack);
+
+        var (def, _) = await Record("{}", c => c.UpdateAgentDefinitionAsync("a1", new UpdateAgentDefinitionRequest { ExpectedChangeId = "v2", AutoPromote = false }));
+        Assert.Equal("PUT /agents/a1/definition {\"expected_change_id\":\"v2\",\"auto_promote\":false}", def);
+        (def, _) = await Record("{}", c => c.UpdateAgentDefinitionAsync("a1", new UpdateAgentDefinitionRequest { ExpectedChangeId = "v2" }));
+        Assert.Equal("PUT /agents/a1/definition {\"expected_change_id\":\"v2\"}", def);
     }
 
     // ── 2026-11-05 sync: trigger metadata keys, KB metadata-key stats, Slack alias ──

@@ -12,4 +12,7 @@ public struct AgentRunListOptions
 
     /// <summary>Only runs in this status: <c>pending</c>, <c>processing</c>, <c>queued</c>, <c>waiting_human</c>, <c>waiting_scheduled</c>, <c>completed</c>, <c>failed</c> or <c>cancelled</c> (reported from API version <c>2026-11-08</c>).</summary>
     public string? Status { get; set; }
+
+    /// <summary>Only runs that started on this agent version. A version ID, not a tag.</summary>
+    public string? VersionId { get; set; }
 }

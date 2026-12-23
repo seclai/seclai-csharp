@@ -115,4 +115,16 @@ public sealed class AgentSummaryResponse
     /// <summary>Has no effect: the API reports it for compatibility only.</summary>
     [JsonPropertyName("retry_on_failure")]
     public bool? RetryOnFailure { get; set; }
+
+    /// <summary>On an update: the version it saved, if any. Null on other calls.</summary>
+    [JsonPropertyName("change_id")]
+    public string? ChangeId { get; set; }
+
+    /// <summary>On an update of a setting a version holds: the live version after it. Null when the update named none, such as a rename, and on other calls.</summary>
+    [JsonPropertyName("live_change_id")]
+    public string? LiveChangeId { get; set; }
+
+    /// <summary>On an update: set when the save turned the latest version into an older one.</summary>
+    [JsonPropertyName("version_warnings")]
+    public List<string>? VersionWarnings { get; set; }
 }

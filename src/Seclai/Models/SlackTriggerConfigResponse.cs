@@ -66,4 +66,16 @@ public sealed class SlackTriggerConfigResponse
     /// <summary>Scopes the Slack connection lacks for optional features.</summary>
     [JsonPropertyName("missing_scopes")]
     public List<string> MissingScopes { get; set; } = new();
+
+    /// <summary>The version this request saved; null when it saved none.</summary>
+    [JsonPropertyName("change_id")]
+    public string? ChangeId { get; set; }
+
+    /// <summary>The live version after this request.</summary>
+    [JsonPropertyName("live_change_id")]
+    public string? LiveChangeId { get; set; }
+
+    /// <summary>Set when the save turned the latest version into an older one.</summary>
+    [JsonPropertyName("version_warnings")]
+    public List<string> VersionWarnings { get; set; } = new();
 }

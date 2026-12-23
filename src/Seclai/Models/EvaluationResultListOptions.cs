@@ -23,4 +23,7 @@ public struct EvaluationResultListOptions
 
     /// <summary>Only results up to this time.</summary>
     public DateTimeOffset? TimeTo { get; set; }
+
+    /// <summary>Only results from runs that started on this agent version. A version ID, not a tag.</summary>
+    public string? VersionId { get; set; }
 }

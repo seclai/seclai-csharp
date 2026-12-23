@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.10.0] - 2026-12-22
+
+### Changed
+
+- Move `SeclaiApiVersion.Latest` from `2026-11-19` to `2026-12-05`, which opts a client that sends `Latest` into two more versions: from `2026-12-04` `GetNonManualEvaluationSummaryAsync` answers 400 when `StartDate` is after `EndDate`, or after today (UTC) when `EndDate` is not set, where older versions return an all-zero summary; and from `2026-12-05` a definition write (other than an import of an export, whose payload carries `exported_at`) that newly enables provider tools, media generation or a cloud drive on a `prompt_call` whose model has no tool use is refused, where older versions save it, and `ListModelsAsync` and `GetModelAsync` list no tools for such a model. It is a `const`, so code compiled against an earlier release keeps the old value until it is rebuilt
+- Note server-side changes that apply on every API version, whatever `ApiVersion` a client sends: a key whose user is an organization member (the role formerly called viewer) is refused with a 403 `permission_denied` by `RemoveAgentEmailOptOutAsync`, `AcceptGovernanceAiPlanAsync`, `DeclineGovernanceAiPlanAsync`, `MarkModelAlertReadAsync`, `MarkAllModelAlertsReadAsync`, `CreateExperimentAsync`, `CancelExperimentAsync` and `DeleteExperimentAsync`; such a key, which could cancel no run before, can now cancel the runs its user started with `CancelAgentRunAsync`, and is still refused with a 403 for any other; `CreateExperimentAsync` is refused with a 429 `experiment_limit_reached` while 10 experiments (3 on a trial) are pending or running; and `UpdateAgentDefinitionAsync` answers 409 also when a newer version changed only a trigger's settings; and a definition write is refused when it newly enables built-in tools on a `prompt_call` whose model has no tool use, or, on a model with tool use, a provider tool the model cannot use, alone or together with the step's other tools
+- Document `AgentDefinitionResponse.LatestChangeId` as the value to pass as `UpdateAgentDefinitionRequest.ExpectedChangeId`. `ChangeId` still works when the definition was read without naming a version, as the two are then the same
+
+### Added
+
+- Add agent versions, on a plan with agent versioning: `ListAgentVersionsAsync`, `ListAgentVersionHistoryAsync` for the moves of the live version and of tags, `PromoteAgentVersionAsync` to make a version live, `SetAgentVersionTagAsync` and `RemoveAgentVersionTagAsync` to name a version with a tag, and `ListVersionTagNamesAsync`
+- Add `VersionId` to `AgentRunRequest` and `AgentRunStreamRequest`, to run a version other than the live one by its ID, a tag or `latest`, and `VersionId`, `VersionNamed`, `VersionTag` and `VersionWasLive` to `AgentRunResponse`
+- Add `GetAgentDefinitionVersionAsync` to read the definition of one version, by its ID, a tag, `live` or `latest`, and `LatestChangeId`, `LiveChangeId` and `RunSettings` to `AgentDefinitionResponse`
+- Add `AutoPromote` to `UpdateAgentDefinitionRequest`, and `AutoPromote` and `ExpectedChangeId` to `UpdateAgentRequest`, `SetAcceptedAttachmentsRequest`, `SetMetadataKeysRequest` and `SetSlackTriggerConfigRequest`, to save a change to what a version holds (the definition, the trigger settings a run reads, and the model upgrade and rollback settings) without making it live, on a plan with agent versioning. Other settings, such as an agent's name or a Slack trigger's alias, take effect at once whatever `AutoPromote` says. Null omits each
+- Add `ChangeId`, `LiveChangeId` and `VersionWarnings` to `AgentSummaryResponse`, `AcceptedAttachmentsResponse`, `MetadataKeysResponse` and `SlackTriggerConfigResponse`: the version an update saved, the live version after it, and a warning when it turned the latest version into an older one
+- Add `VersionId` to `AgentRunListOptions`, `EvaluationResultListOptions`, `AgentEvaluationResultListOptions`, `EvaluationRunListOptions`, `AlertListOptions` and `AgentTraceSearchRequest`, to keep only what belongs to runs that started on one version. It takes a version ID, not a tag
+- Add the `SeclaiApiVersion.V2026_12_04` and `V2026_12_05` constants, so those versions are accepted as `ApiVersion`
+
 ## [1.9.1] - 2026-11-27
 
 ### Fixed
@@ -312,6 +330,7 @@ _Stable release. Packaging only; no API changes since 0.0.1._
 
 _Initial release._
 
+[1.10.0]: https://github.com/seclai/seclai-csharp/releases/tag/1.10.0
 [1.9.1]: https://github.com/seclai/seclai-csharp/releases/tag/1.9.1
 [1.9.0]: https://github.com/seclai/seclai-csharp/releases/tag/1.9.0
 [1.8.0]: https://github.com/seclai/seclai-csharp/releases/tag/1.8.0
