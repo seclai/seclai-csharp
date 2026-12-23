@@ -122,8 +122,7 @@ public sealed class UpdateAgentRequest
 
     /// <summary>
     /// Failure signals that trigger rollback: <c>governance_flag</c>, <c>governance_block</c>, <c>agent_run_failed</c>.
-    /// <c>agent_eval_fail</c> is accepted and never fires; when it is in the list, a run with a failed evaluation is
-    /// never picked as the rollback target. Leave null to keep it; to revert to the system defaults, leave this null
+    /// <c>agent_eval_fail</c> is accepted and never fires. Leave null to keep it; to revert to the system defaults, leave this null
     /// and set <see cref="SetPromptModelAutoRollbackTriggers"/>.
     /// </summary>
     [JsonPropertyName("prompt_model_auto_rollback_triggers")]
@@ -140,4 +139,12 @@ public sealed class UpdateAgentRequest
     /// <summary>Accepted for compatibility and has no effect: the API ignores it.</summary>
     [JsonPropertyName("retry_on_failure")]
     public bool? RetryOnFailure { get; set; }
+
+    /// <summary>Whether the saved version becomes live at once. Null omits the field (server default true). False saves it as the latest version without changing what runs; it requires a plan with agent versioning and an <see cref="ExpectedChangeId"/>. Only the workflow in <see cref="AgentDefinition"/> and the <c>PromptModelAuto…</c> settings are versioned: other fields, such as the name and the run limits, take effect at once whatever this says.</summary>
+    [JsonPropertyName("auto_promote")]
+    public bool? AutoPromote { get; set; }
+
+    /// <summary>The latest version this change is based on, for optimistic locking. Left null, the change is made to the live version and made live. Not needed when the request changes nothing a version holds; see <see cref="AutoPromote"/>.</summary>
+    [JsonPropertyName("expected_change_id")]
+    public string? ExpectedChangeId { get; set; }
 }

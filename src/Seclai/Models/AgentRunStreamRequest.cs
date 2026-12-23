@@ -46,4 +46,8 @@ public sealed class AgentRunStreamRequest
     /// <summary>Re-run reusing a prior run's uploaded input files, re-resolved server-side from that run (which must belong to this account and agent). A fresh upload batch takes precedence. Files the trigger's <c>accepted_attachments</c> no longer accepts are left out.</summary>
     [JsonPropertyName("replay_of_run_id")]
     public string? ReplayOfRunId { get; set; }
+
+    /// <summary>A version of this agent to run instead of the live one: a version ID, a version tag (runs the version the tag is on when the run starts), <c>latest</c>, or <c>live</c> (the same as leaving it null). Anything but <c>live</c> requires a plan with agent versioning.</summary>
+    [JsonPropertyName("version_id")]
+    public string? VersionId { get; set; }
 }

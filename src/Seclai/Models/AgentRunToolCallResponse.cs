@@ -29,7 +29,7 @@ public sealed class AgentRunToolCallResponse
     [JsonPropertyName("error")]
     public string? Error { get; set; }
 
-    /// <summary>Credits consumed by this tool call (0 for tools that don't bill).</summary>
+    /// <summary>Credits charged for this tool call (0 for tools that don't bill), less what was returned because the platform's fault ended its attempt.</summary>
     [JsonPropertyName("credits_used")]
     public float CreditsUsed { get; set; }
 

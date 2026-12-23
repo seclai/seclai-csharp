@@ -461,6 +461,7 @@ public sealed class SeclaiClient : IDisposable
         if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
         var query = PaginationQuery(options.Page, options.Limit);
         query["status"] = QueryText(options.Status);
+        query["version_id"] = QueryText(options.VersionId);
         return await SendJsonAsync<AgentRunListResponse>(HttpMethod.Get, $"/agents/{Uri.EscapeDataString(agentId)}/runs", query, body: null, cancellationToken).ConfigureAwait(false);
     }
 
@@ -1364,18 +1365,129 @@ public sealed class SeclaiClient : IDisposable
 
     // ── Agent Definitions ───────────────────────────────────────────────────
 
-    /// <summary>Retrieves the definition (step configuration) for an agent.</summary>
+    /// <summary>Retrieves the latest definition (step configuration) for an agent. To read another version, use <see cref="GetAgentDefinitionVersionAsync"/>.</summary>
     public async Task<AgentDefinitionResponse> GetAgentDefinitionAsync(string agentId, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
         return await SendJsonAsync<AgentDefinitionResponse>(HttpMethod.Get, $"/agents/{Uri.EscapeDataString(agentId)}/definition", query: null, body: null, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Updates the definition for an agent.</summary>
+    /// <summary>Retrieves the definition of one version of an agent.</summary>
+    /// <param name="agentId">Agent identifier.</param>
+    /// <param name="versionId">A version ID, a version tag, <c>live</c> or <c>latest</c>. Anything but <c>live</c> requires a plan with agent versioning.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<AgentDefinitionResponse> GetAgentDefinitionVersionAsync(string agentId, string versionId, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
+        if (string.IsNullOrWhiteSpace(versionId)) throw new ArgumentException("versionId is required", nameof(versionId));
+        var query = new Dictionary<string, string?> { ["version_id"] = versionId };
+        return await SendJsonAsync<AgentDefinitionResponse>(HttpMethod.Get, $"/agents/{Uri.EscapeDataString(agentId)}/definition", query, body: null, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Updates the definition for an agent, saving a new version.</summary>
+    /// <remarks>
+    /// Pass <see cref="AgentDefinitionResponse.LatestChangeId"/> from the last read as
+    /// <see cref="UpdateAgentDefinitionRequest.ExpectedChangeId"/>; the API answers 409 when a newer version was saved
+    /// since. The saved version becomes live unless <see cref="UpdateAgentDefinitionRequest.AutoPromote"/> is false.
+    /// </remarks>
     public async Task<AgentDefinitionResponse> UpdateAgentDefinitionAsync(string agentId, UpdateAgentDefinitionRequest body, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
         return await SendJsonAsync<AgentDefinitionResponse>(HttpMethod.Put, $"/agents/{Uri.EscapeDataString(agentId)}/definition", query: null, body, cancellationToken).ConfigureAwait(false);
+    }
+
+    // ── Agent Versions ──────────────────────────────────────────────────────
+
+    /// <summary>Lists an agent's versions, newest first, saying which is live and which is latest.</summary>
+    /// <remarks>
+    /// A version holds the agent's definition, the trigger settings a run reads and the model upgrade and rollback
+    /// settings; saving a change to any of them makes a new version. The live one runs when no version is named; the
+    /// latest is what an update is based on. Requires a plan with agent versioning; without one the API answers 403.
+    /// </remarks>
+    /// <param name="agentId">Agent identifier.</param>
+    /// <param name="page">1-indexed page number.</param>
+    /// <param name="limit">Versions per page, 1-100 (server default 20).</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<AgentVersionListResponse> ListAgentVersionsAsync(string agentId, int? page = null, int? limit = null, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
+        var query = PaginationQuery(page, limit);
+        return await SendJsonAsync<AgentVersionListResponse>(HttpMethod.Get, $"/agents/{Uri.EscapeDataString(agentId)}/versions", query, body: null, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Lists the recorded moves of an agent's live version (promotions) and of its version tags, newest first. Requires a plan with agent versioning.</summary>
+    /// <param name="agentId">Agent identifier.</param>
+    /// <param name="page">1-indexed page number.</param>
+    /// <param name="limit">Records per page, 1-100 (server default 20).</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<AgentVersionLedgerResponse> ListAgentVersionHistoryAsync(string agentId, int? page = null, int? limit = null, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
+        var query = PaginationQuery(page, limit);
+        return await SendJsonAsync<AgentVersionLedgerResponse>(HttpMethod.Get, $"/agents/{Uri.EscapeDataString(agentId)}/version-history", query, body: null, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Makes a version live, so every run that names no version runs it. Requires a plan with agent versioning.</summary>
+    /// <remarks>
+    /// Runs already in flight keep their version. A promotion is not refused for what the version references;
+    /// <see cref="AgentVersionPromoteResponse.Warnings"/> lists what it leaves uncovered or broken.
+    /// </remarks>
+    /// <param name="agentId">Agent identifier.</param>
+    /// <param name="versionId">The version ID, from <see cref="ListAgentVersionsAsync"/>. A tag is not accepted.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<AgentVersionPromoteResponse> PromoteAgentVersionAsync(string agentId, string versionId, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
+        if (string.IsNullOrWhiteSpace(versionId)) throw new ArgumentException("versionId is required", nameof(versionId));
+        return await SendJsonAsync<AgentVersionPromoteResponse>(HttpMethod.Post, $"/agents/{Uri.EscapeDataString(agentId)}/versions/{Uri.EscapeDataString(versionId)}/promote", query: null, body: null, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Puts a tag on a version, moving it there if it is on another version of the agent. Requires a plan with agent versioning.</summary>
+    /// <remarks>
+    /// Callers that run by the tag then run this version; runs already in flight keep theirs, and live does not move.
+    /// </remarks>
+    /// <param name="agentId">Agent identifier.</param>
+    /// <param name="tag">1-64 letters, digits, <c>.</c>, <c>_</c> and <c>-</c>, starting with a letter or digit; stored in lowercase. Any other name, <c>live</c>, <c>latest</c> and version IDs are refused with a 422.</param>
+    /// <param name="versionId">The version ID to put the tag on.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<AgentVersionTagResponse> SetAgentVersionTagAsync(string agentId, string tag, string versionId, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
+        RequireTag(tag);
+        if (string.IsNullOrWhiteSpace(versionId)) throw new ArgumentException("versionId is required", nameof(versionId));
+        return await SendJsonAsync<AgentVersionTagResponse>(HttpMethod.Put, $"/agents/{Uri.EscapeDataString(agentId)}/version-tags/{Uri.EscapeDataString(tag)}", query: null, new SetAgentVersionTagRequest { VersionId = versionId }, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Removes a version tag from an agent. Requires a plan with agent versioning.</summary>
+    /// <remarks>
+    /// A run naming the tag is then refused as not found, as is each call of a <c>call_agent</c> step naming it;
+    /// <see cref="AgentVersionTagResponse.Warnings"/> lists those agents.
+    /// </remarks>
+    /// <param name="agentId">Agent identifier.</param>
+    /// <param name="tag">The tag to remove.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<AgentVersionTagResponse> RemoveAgentVersionTagAsync(string agentId, string tag, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
+        RequireTag(tag);
+        return await SendJsonAsync<AgentVersionTagResponse>(HttpMethod.Delete, $"/agents/{Uri.EscapeDataString(agentId)}/version-tags/{Uri.EscapeDataString(tag)}", query: null, body: null, cancellationToken).ConfigureAwait(false);
+    }
+
+    // System.Uri drops "." and ".." path segments, so DELETE .../version-tags/.. would address the agent itself.
+    private static void RequireTag(string tag)
+    {
+        if (string.IsNullOrWhiteSpace(tag)) throw new ArgumentException("tag is required", nameof(tag));
+        if (tag is "." or "..") throw new ArgumentException("tag cannot be \".\" or \"..\"", nameof(tag));
+    }
+
+    /// <summary>Lists each distinct version tag name used on the account's agents, by name. <c>live</c> and <c>latest</c>, which every agent has, are not listed. Requires a plan with agent versioning.</summary>
+    /// <param name="page">1-indexed page number.</param>
+    /// <param name="limit">Names per page, 1-100 (server default 50).</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    public async Task<VersionTagNameListResponse> ListVersionTagNamesAsync(int? page = null, int? limit = null, CancellationToken cancellationToken = default)
+    {
+        var query = PaginationQuery(page, limit);
+        return await SendJsonAsync<VersionTagNameListResponse>(HttpMethod.Get, "/agents/version-tags", query, body: null, cancellationToken).ConfigureAwait(false);
     }
 
     // ── Agent Runs (additional) ─────────────────────────────────────────────
@@ -1395,7 +1507,8 @@ public sealed class SeclaiClient : IDisposable
     /// The run ends with status <c>cancelled</c> from API version <c>2026-11-08</c>
     /// (<see cref="SeclaiApiVersion.V2026_11_08"/>) and <c>failed</c> before it. A run started by another
     /// agent's <c>call_agent</c> step that is still waiting for it cancels the outermost such calling run instead,
-    /// with every run below it that has not reported its result.
+    /// with every run below it that has not reported its result. A key whose user is neither an owner nor an
+    /// administrator of the account can cancel only the runs that user started; another is refused with a 403.
     /// </remarks>
     public async Task<AgentRunResponse> CancelAgentRunAsync(string runId, CancellationToken cancellationToken = default)
     {
@@ -1629,6 +1742,7 @@ public sealed class SeclaiClient : IDisposable
         if (string.IsNullOrWhiteSpace(criteriaId)) throw new ArgumentException("criteriaId is required", nameof(criteriaId));
         var query = PaginationQuery(options.Page, options.Limit);
         query["status"] = QueryText(options.Status);
+        query["version_id"] = QueryText(options.VersionId);
         query["flagged_only"] = QueryBool(options.FlaggedOnly);
         query["time_from"] = QueryTime(options.TimeFrom);
         query["time_to"] = QueryTime(options.TimeTo);
@@ -1672,6 +1786,7 @@ public sealed class SeclaiClient : IDisposable
         if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
         var query = PaginationQuery(options.Page, options.Limit);
         query["status"] = QueryText(options.Status);
+        query["version_id"] = QueryText(options.VersionId);
         query["step"] = QueryText(options.Step);
         query["flagged_only"] = QueryBool(options.FlaggedOnly);
         query["time_from"] = QueryTime(options.TimeFrom);
@@ -1703,6 +1818,7 @@ public sealed class SeclaiClient : IDisposable
         if (string.IsNullOrWhiteSpace(agentId)) throw new ArgumentException("agentId is required", nameof(agentId));
         var query = PaginationQuery(options.Page, options.Limit);
         query["status"] = QueryText(options.Status);
+        query["version_id"] = QueryText(options.VersionId);
         query["step"] = QueryText(options.Step);
         query["time_from"] = QueryTime(options.TimeFrom);
         query["time_to"] = QueryTime(options.TimeTo);
@@ -2429,14 +2545,14 @@ public sealed class SeclaiClient : IDisposable
         return await SendListAsync<GovernanceConversationResponse>(HttpMethod.Get, "/governance/ai-assistant/conversations", query, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Accepts a governance AI plan.</summary>
+    /// <summary>Accepts a governance AI plan. The key's user must be an account owner or admin.</summary>
     public async Task<GovernanceAiAcceptResponse> AcceptGovernanceAiPlanAsync(string conversationId, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(conversationId)) throw new ArgumentException("conversationId is required", nameof(conversationId));
         return await SendJsonAsync<GovernanceAiAcceptResponse>(HttpMethod.Post, $"/governance/ai-assistant/{Uri.EscapeDataString(conversationId)}/accept", query: null, body: null, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Declines a governance AI plan.</summary>
+    /// <summary>Declines a governance AI plan. The key's user must be an account owner or admin.</summary>
     public async Task DeclineGovernanceAiPlanAsync(string conversationId, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(conversationId)) throw new ArgumentException("conversationId is required", nameof(conversationId));
@@ -2461,6 +2577,7 @@ public sealed class SeclaiClient : IDisposable
     {
         var query = PaginationQuery(options.Page, options.Limit);
         query["status"] = QueryText(options.Status);
+        query["version_id"] = QueryText(options.VersionId);
         query["agent_id"] = QueryText(options.AgentId);
         query["source_connection_id"] = QueryText(options.SourceConnectionId);
         query["time_from"] = QueryTime(options.TimeFrom);
@@ -2629,7 +2746,7 @@ public sealed class SeclaiClient : IDisposable
         return await SendRawResponseAsync(HttpMethod.Get, "/models/alerts", query, body: null, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Marks all model alerts as read.</summary>
+    /// <summary>Marks all model alerts as read. A key bound to a user must belong to an account owner or admin.</summary>
     public async Task MarkAllModelAlertsReadAsync(CancellationToken cancellationToken = default)
     {
         await SendNoContentAsync(HttpMethod.Post, "/models/alerts/mark-all-read", query: null, body: null, cancellationToken).ConfigureAwait(false);
@@ -2641,7 +2758,7 @@ public sealed class SeclaiClient : IDisposable
         return await SendRawAsync(HttpMethod.Get, "/models/alerts/unread-count", query: null, body: null, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Marks a single model alert as read.</summary>
+    /// <summary>Marks a single model alert as read. A key bound to a user must belong to an account owner or admin.</summary>
     public async Task MarkModelAlertReadAsync(string alertId, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(alertId)) throw new ArgumentException("alertId is required", nameof(alertId));
@@ -2753,7 +2870,11 @@ public sealed class SeclaiClient : IDisposable
         return await SendRawResponseAsync(HttpMethod.Get, "/models/playground/experiments", query, body: null, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Creates a model playground experiment.</summary>
+    /// <summary>Creates a model playground experiment. A key bound to a user must belong to an account owner or admin.</summary>
+    /// <remarks>
+    /// The API answers 429 with error code <c>experiment_limit_reached</c> while 10 experiments (3 on a trial) are
+    /// pending or running across the account and the organizations it pays for.
+    /// </remarks>
     public async Task<JsonElement> CreateExperimentAsync(PlaygroundCreateRequest body, CancellationToken cancellationToken = default)
     {
         return await SendRawAsync(HttpMethod.Post, "/models/playground/experiments", query: null, body, cancellationToken).ConfigureAwait(false);
@@ -2766,7 +2887,7 @@ public sealed class SeclaiClient : IDisposable
         return await SendRawAsync(HttpMethod.Get, $"/models/playground/experiments/{Uri.EscapeDataString(experimentId)}", query: null, body: null, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Cancels a running model playground experiment.</summary>
+    /// <summary>Cancels a running model playground experiment. A key bound to a user must belong to an account owner or admin.</summary>
     public async Task<JsonElement> CancelExperimentAsync(string experimentId, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(experimentId)) throw new ArgumentException("experimentId is required", nameof(experimentId));
@@ -2775,7 +2896,7 @@ public sealed class SeclaiClient : IDisposable
 
     /// <summary>
     /// Soft-deletes a model playground experiment, removing it from list/detail views
-    /// while preserving audit history.
+    /// while preserving audit history. A key bound to a user must belong to an account owner or admin.
     /// </summary>
     public async Task DeleteExperimentAsync(string experimentId, CancellationToken cancellationToken = default)
     {
@@ -3028,7 +3149,7 @@ public sealed class SeclaiClient : IDisposable
         return await SendPageAsync<AgentEmailOptOutListResponse, AgentEmailOptOutResponse>(HttpMethod.Get, "/agents/agent-email-optouts", query, null, "items", cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Revokes an opt-out, opting the recipient back in to agent emails.</summary>
+    /// <summary>Revokes an opt-out, opting the recipient back in to agent emails. A key bound to a user must belong to an account owner or admin.</summary>
     public async Task RemoveAgentEmailOptOutAsync(string optoutId, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(optoutId)) throw new ArgumentException("optoutId is required", nameof(optoutId));

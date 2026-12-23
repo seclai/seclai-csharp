@@ -98,4 +98,20 @@ public sealed class AgentRunResponse
     /// </summary>
     [JsonPropertyName("result_reported_at")]
     public string? ResultReportedAt { get; set; }
+
+    /// <summary>The agent version this run used.</summary>
+    [JsonPropertyName("version_id")]
+    public string? VersionId { get; set; }
+
+    /// <summary>Whether the caller named the version (<c>VersionId</c> on the run request, other than <c>live</c>).</summary>
+    [JsonPropertyName("version_named")]
+    public bool VersionNamed { get; set; }
+
+    /// <summary>The version tag, or <c>latest</c>, the run was started by; null when it named a version ID, <c>live</c> or nothing.</summary>
+    [JsonPropertyName("version_tag")]
+    public string? VersionTag { get; set; }
+
+    /// <summary>Whether the version was live when the run started.</summary>
+    [JsonPropertyName("version_was_live")]
+    public bool? VersionWasLive { get; set; }
 }

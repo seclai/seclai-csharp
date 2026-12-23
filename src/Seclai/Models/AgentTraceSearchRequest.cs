@@ -20,4 +20,8 @@ public sealed class AgentTraceSearchRequest
 
     [JsonPropertyName("top_n")]
     public int? TopN { get; set; }
+
+    /// <summary>Only runs that started on this version (implies its agent). A version ID, not a tag.</summary>
+    [JsonPropertyName("version_id")]
+    public string? VersionId { get; set; }
 }

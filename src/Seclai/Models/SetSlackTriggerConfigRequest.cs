@@ -83,4 +83,12 @@ public sealed class SetSlackTriggerConfigRequest
     /// <summary>Whether a run that fails after its answer was posted adds a note in the thread.</summary>
     [JsonPropertyName("notify_failure_after_answer")]
     public bool? NotifyFailureAfterAnswer { get; set; }
+
+    /// <summary>Whether the saved version becomes live at once. Null omits the field (server default true). False saves it as the latest version without changing what runs; it requires a plan with agent versioning and an <see cref="ExpectedChangeId"/>. Only <see cref="Form"/>, <see cref="Visibility"/>, <see cref="IncludeInvokerEmail"/> and <see cref="NotifyFailureAfterAnswer"/> are versioned: the other settings take effect at once whatever this says.</summary>
+    [JsonPropertyName("auto_promote")]
+    public bool? AutoPromote { get; set; }
+
+    /// <summary>The latest version this change is based on, for optimistic locking. Left null, the change is made to the live version and made live. Not needed when the request changes nothing a version holds; see <see cref="AutoPromote"/>.</summary>
+    [JsonPropertyName("expected_change_id")]
+    public string? ExpectedChangeId { get; set; }
 }

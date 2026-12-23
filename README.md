@@ -143,7 +143,7 @@ Leave `ApiVersion` unset and the header is omitted, so the account's pinned
 baseline applies and responses keep their current shapes. Upgrading this package
 alone never changes the wire contract.
 
-Known versions are on `SeclaiApiVersion` (`V2026_07_01` through `V2026_11_19`,
+Known versions are on `SeclaiApiVersion` (`V2026_07_01` through `V2026_12_05`,
 plus `Default`, `Latest` and `Known`). A version this release was **not** built
 against is rejected with `ConfigurationException`: a newer version can reshape
 responses, and this client would decode them incorrectly rather than reject
@@ -234,6 +234,8 @@ every one:
 | `2026-11-09` | `ListAgentExamplesAsync`'s `query` describes what the agent should do, and entries are ranked by how well they match its words and meaning, best first; a query of several words that are all filler (such as "create an agent") counts as no query. Older versions list only entries containing every word |
 | `2026-11-14` | `RunAgentAsync`, `RunAgentAndPollAsync` and the streaming run methods refuse an agent whose definition fails to validate with a 409 and start no run; older versions return the run, already failed with the validation error as its cause |
 | `2026-11-19` | `CreateAlertConfigAsync` accepts the agent alert type `step_failure_continued` in `CreateAlertConfigRequest.AlertType` |
+| `2026-12-04` | `GetNonManualEvaluationSummaryAsync` answers 400 when `StartDate` is after `EndDate`, or after today (UTC) when `EndDate` is not set. Older versions return an all-zero summary |
+| `2026-12-05` | A definition write (other than an import of an export, whose payload carries `exported_at`) that newly enables provider tools, media generation or a cloud drive on a `prompt_call` whose model has no tool use is refused, where older versions save it; and `ListModelsAsync` and `GetModelAsync` list no tools for such a model |
 
 ## Typed responses
 
@@ -327,7 +329,8 @@ await client.DeleteAgentAsync(agent.Id);
 var def = await client.GetAgentDefinitionAsync(agent.Id);
 await client.UpdateAgentDefinitionAsync(agent.Id, new UpdateAgentDefinitionRequest
 {
-    ExpectedChangeId = def.ChangeId
+    Definition = def.Definition,
+    ExpectedChangeId = def.LatestChangeId   // 409 if a newer version was saved since
 });
 
 // Export / import an agent
@@ -359,6 +362,56 @@ var imported = await client.CreateAgentAsync(new CreateAgentRequest
 });
 // imported.ImportWarnings lists any items that couldn't be applied.
 ```
+
+#### Agent versions
+
+A version holds an agent's definition, the trigger settings a run reads (such as its metadata keys,
+accepted attachments and Slack form) and its model upgrade and rollback settings. Saving a change to
+any of them makes a new version. The *live* version runs when a caller names none; the *latest* is the
+newest one, which the next update is based on. A tag names a version and can be moved to another.
+
+Listing, promoting and tagging versions, naming one other than `live` to run or read, and saving with
+`AutoPromote = false` need a plan with agent versioning; without one the API answers 403. Filtering a
+list by `VersionId` does not. An unknown version or tag is a 404, and an invalid tag name a 422.
+
+```csharp
+var versions = await client.ListAgentVersionsAsync("ag1", limit: 10);
+foreach (var v in versions.Data)
+    Console.WriteLine($"{v.Id} live: {v.IsLive} latest: {v.IsLatest} tags: {string.Join(",", v.Tags)}");
+
+// Save a draft: the new version becomes the latest, and live does not change.
+var current = await client.GetAgentDefinitionAsync("ag1");
+var draft = await client.UpdateAgentDefinitionAsync("ag1", new UpdateAgentDefinitionRequest
+{
+    Definition = current.Definition,   // with your edits
+    ExpectedChangeId = current.LatestChangeId,
+    AutoPromote = false,
+});
+var draftId = draft.LatestChangeId!;
+
+// Tag it, then run it by tag, version ID or "latest".
+await client.SetAgentVersionTagAsync("ag1", "staging", draftId);
+var trial = await client.RunAgentAsync("ag1", new AgentRunRequest { Input = "hello", VersionId = "staging" });
+Console.WriteLine($"{trial.VersionId} {trial.VersionTag}");
+
+// Read that version, and list its runs. List filters take a version ID, not a tag.
+var staged = await client.GetAgentDefinitionVersionAsync("ag1", "staging");
+var draftRuns = await client.ListAgentRunsAsync("ag1", new AgentRunListOptions { VersionId = draftId });
+
+// Make it live. Warnings lists what it leaves uncovered or broken.
+var promoted = await client.PromoteAgentVersionAsync("ag1", draftId);
+Console.WriteLine($"{promoted.LiveVersionId}: {promoted.Warnings.Count} warnings");
+await client.RemoveAgentVersionTagAsync("ag1", "staging");
+
+var history = await client.ListAgentVersionHistoryAsync("ag1");   // moves of live and of tags
+var names = await client.ListVersionTagNamesAsync();              // tag names used on the account's agents
+```
+
+`UpdateAgentRequest`, `SetAcceptedAttachmentsRequest`, `SetMetadataKeysRequest` and
+`SetSlackTriggerConfigRequest` take `AutoPromote` too. On those, `AutoPromote = false` also needs
+`ExpectedChangeId`, the latest version; when both are left null the change is made to the live version
+and made live. Settings no version holds, such as an agent's name and run limits or a Slack trigger's
+alias, scope and channels, take effect at once whatever `AutoPromote` says.
 
 #### Accepted attachments
 

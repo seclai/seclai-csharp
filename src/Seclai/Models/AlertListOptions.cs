@@ -26,4 +26,11 @@ public struct AlertListOptions
 
     /// <summary>Only alerts up to this time.</summary>
     public DateTimeOffset? TimeTo { get; set; }
+
+    /// <summary>
+    /// Only alerts about one run that started on this agent version, and consecutive-failure, error-rate and run-burst
+    /// alerts that count only its runs. Some of the latter were not emailed and are left out of the unfiltered list.
+    /// A version ID, not a tag.
+    /// </summary>
+    public string? VersionId { get; set; }
 }
